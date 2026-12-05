@@ -1,4 +1,3 @@
-
 :root {
     --bg-color: #f8f9fa;
     --text-main: #333;
@@ -550,7 +549,7 @@ body {
    KHÔNG CÓ VOUCHER
 ======================================== */
 
-#voucherList > p {
+#voucherList>p {
     width: 100%;
 
     margin: 0;

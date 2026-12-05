@@ -212,7 +212,7 @@ function renderProduct(product) {
             : ""
         }
 
-                        ${Number(product.stock_quantity) <= 0
+                        ${Number(product.stock_quantity || 0) <= 0
             ? `
                                     <div class="out-of-stock-tag">
                                         HẾT HÀNG
@@ -261,7 +261,7 @@ function renderProduct(product) {
                             </div> 
 
                             <div class="stock-quantity"> 
-                                ${Number(product.stock_quantity) > 0
+                                ${Number(product.stock_quantity || 0) > 0
             ? `Còn ${product.stock_quantity} sản phẩm`
             : ""
         }

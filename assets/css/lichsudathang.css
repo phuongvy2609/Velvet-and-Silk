@@ -827,11 +827,6 @@
 }
 
 /* =========================================================
-   RESPONSIVE LỊCH SỬ ĐẶT HÀNG
-========================================================= */
-
-
-/* =========================================================
    DESKTOP LỚN > 1200px
 ========================================================= */
 
@@ -839,7 +834,7 @@
 
     .history-big {
         max-width: 1000px;
-        margin: 150px auto 40px;
+        margin: 170px auto 40px;
         padding: 0 20px;
     }
 
@@ -896,6 +891,25 @@
     .order-detail-box {
         width: 750px;
         max-width: 95%;
+    }
+
+    .detail-modal-header {
+        position: relative;
+        width: 100%;
+        min-height: 58px;
+        padding: 15px 16px;
+    }
+
+    .detail-modal-header h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 75px);
+        margin: 0;
+        font-size: 22px;
+        text-align: center;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
     }
 }
 
@@ -996,6 +1010,25 @@
     .detail-section {
         margin: 18px 20px;
         padding: 18px;
+    }
+
+    .detail-modal-header {
+        position: relative;
+        width: 100%;
+        min-height: 58px;
+        padding: 15px 16px;
+    }
+
+    .detail-modal-header h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 75px);
+        margin: 0;
+        font-size: 22px;
+        text-align: center;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
     }
 }
 
@@ -1143,11 +1176,22 @@
     }
 
     .detail-modal-header {
-        padding: 18px 20px;
+        position: relative;
+        width: 100%;
+        min-height: 58px;
+        padding: 15px 16px;
     }
 
     .detail-modal-header h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 75px);
+        margin: 0;
         font-size: 22px;
+        text-align: center;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
     }
 
     .close-detail {
@@ -1371,12 +1415,22 @@
     }
 
     .detail-modal-header {
+        position: relative;
+        width: 100%;
+        min-height: 58px;
         padding: 15px 16px;
     }
 
     .detail-modal-header h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 75px);
+        margin: 0;
         font-size: 19px;
+        text-align: center;
         white-space: nowrap;
+        transform: translate(-50%, -50%);
     }
 
     .close-detail {
@@ -1499,15 +1553,17 @@
 @media (min-width: 400px) and (max-width: 575px) {
 
     .history-big {
-        width: calc(100% - 16px);
+        width: calc(100% - 10px);
         max-width: none;
-        margin: 105px auto 25px;
+        margin: 120px auto 20px;
         padding: 0;
     }
 
     .history-big h2 {
-        font-size: 24px;
-        margin-bottom: 7px;
+        font-size: 21px;
+        margin-bottom: 6px;
+        position: relative;
+        top: 8px;
     }
 
     .htr {
@@ -1647,12 +1703,22 @@
     }
 
     .detail-modal-header {
+        position: relative;
+        width: 100%;
         padding: 13px 12px;
+        height: 54px;
     }
 
     .detail-modal-header h2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% - 70px);
+        margin: 0;
         font-size: 17px;
+        text-align: center;
         white-space: nowrap;
+        transform: translate(-50%, -50%);
     }
 
     .close-detail {
@@ -1935,6 +2001,7 @@
     .detail-modal-header h2 {
         font-size: 15px;
         white-space: nowrap;
+        margin-top: 4px;
     }
 
     .close-detail {
@@ -1956,7 +2023,7 @@
     .detail-section h3 {
         gap: 5px;
         font-size: 12px;
-        margin-bottom: 9px;
+        margin-bottom: 6px;
         padding-bottom: 7px;
     }
 

@@ -660,6 +660,7 @@ btn.addEventListener(
 );
 
 
+
 function loadSuggestedProducts() {
 
     fetch("/products/random")
@@ -714,26 +715,9 @@ function loadSuggestedProducts() {
                     }
 
 
-                    let discount = "";
-
-                    if (
-                        item.discount_percent &&
-                        item.discount_percent > 0
-                    ) {
-
-                        discount = `
-                            <span class="discount">
-                                -${item.discount_percent}%
-                            </span>
-                        `;
-
-                    }
-
-
                     list.innerHTML += `
 
-                        <div class="product-item3 ${
-                            item.discount_percent > 0 ? "has-discount" : ""
+                        <div class="product-item3 ${item.discount_percent > 0 ? "has-discount" : ""
                         }"
                         data-product-id="${item.product_id}">
 
@@ -743,22 +727,30 @@ function loadSuggestedProducts() {
 
                                     <div class="sale-image">
 
-                                        <img 
+                                        <img
                                             src="images/${item.image}"
                                             alt="${item.product_name}"
                                         >
 
-                                        ${
-                                            item.discount_percent > 0
-                                                ? `
+                                        ${item.discount_percent > 0
+                            ? `
                                                     <span class="sale-tag">
                                                         -${item.discount_percent}%
                                                     </span>
                                                 `
-                                                : ""
-                                        }
+                            : ""
+                        }
 
                                     </div>
+
+                                    ${Number(item.stock_quantity) <= 0
+                            ? `
+                                                <div class="out-of-stock-tag">
+                                                    HẾT HÀNG
+                                                </div>
+                                            `
+                            : ""
+                        }
 
                                 </div>
 
@@ -772,15 +764,14 @@ function loadSuggestedProducts() {
                                             ${price}
                                         </p>
 
-                                        ${
-                                            Number(item.price_old) > Number(item.price)
-                                                ? `
+                                        ${Number(item.price_old) > Number(item.price)
+                            ? `
                                                     <p class="price">
                                                         ${oldPrice}
                                                     </p>
                                                 `
-                                                : ""
-                                        }
+                            : ""
+                        }
 
                                     </div>
 
@@ -798,11 +789,10 @@ function loadSuggestedProducts() {
 
                                         <div class="stock-quantity">
 
-                                            ${
-                                                Number(item.stock_quantity) > 0
-                                                    ? `Còn ${item.stock_quantity} sản phẩm`
-                                                    : ""
-                                            }
+                                            ${Number(item.stock_quantity) > 0
+                            ? `Còn ${item.stock_quantity} sản phẩm`
+                            : ""
+                        }
 
                                         </div>
 
@@ -821,7 +811,7 @@ function loadSuggestedProducts() {
 
                             </div>
 
-                            <button 
+                            <button
                                 type="button"
                                 class="add-to-cart">
 
@@ -829,7 +819,7 @@ function loadSuggestedProducts() {
 
                             </button>
 
-                            <button 
+                            <button
                                 type="button"
                                 class="buy-now">
 
@@ -845,6 +835,7 @@ function loadSuggestedProducts() {
 
         });
 }
+
 
 
 // =================================

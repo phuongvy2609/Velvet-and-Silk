@@ -763,11 +763,9 @@ section.info-form {
     letter-spacing: 0.4px;
     text-align: center;
     white-space: nowrap;
-    background: linear-gradient(
-        135deg,
-        #f7f7f7,
-        #dedede
-    );
+    background: linear-gradient(135deg,
+            #f7f7f7,
+            #dedede);
     color: #555;
     border: 1px solid #c7c7c7;
     box-shadow:
@@ -786,12 +784,10 @@ section.info-form {
 }
 
 .membership-rank.rank-dong {
-    background: linear-gradient(
-        135deg,
-        #f6c98b 0%,
-        #d99252 45%,
-        #a95727 100%
-    );
+    background: linear-gradient(135deg,
+            #f6c98b 0%,
+            #d99252 45%,
+            #a95727 100%);
     color: #ffffff;
     border-color: #b86632;
     box-shadow:
@@ -805,13 +801,11 @@ section.info-form {
 }
 
 .membership-rank.rank-bac {
-    background: linear-gradient(
-        135deg,
-        #e1e0e0 0%,
-        #d4d6d8 35%,
-        #b9c1c9 70%,
-        #8e979f 100%
-    );
+    background: linear-gradient(135deg,
+            #e1e0e0 0%,
+            #d4d6d8 35%,
+            #b9c1c9 70%,
+            #8e979f 100%);
     color: #353b40;
     border-color: #aeb6bd;
     box-shadow:
@@ -825,13 +819,11 @@ section.info-form {
 }
 
 .membership-rank.rank-vang {
-    background: linear-gradient(
-        135deg,
-        #fff7bd 0%,
-        #ffe47a 30%,
-        #e9bd32 65%,
-        #b8860b 100%
-    );
+    background: linear-gradient(135deg,
+            #fff7bd 0%,
+            #ffe47a 30%,
+            #e9bd32 65%,
+            #b8860b 100%);
     color: #624800;
     border-color: #d1a51c;
     box-shadow:
@@ -845,13 +837,11 @@ section.info-form {
 }
 
 .membership-rank.rank-kim-cuong {
-    background: linear-gradient(
-        135deg,
-        #e9ffff 0%,
-        #a8f5f5 25%,
-        #55d5d5 60%,
-        #159caa 100%
-    );
+    background: linear-gradient(135deg,
+            #e9ffff 0%,
+            #a8f5f5 25%,
+            #55d5d5 60%,
+            #159caa 100%);
     color: #064f58;
     border-color: #35b8c2;
     box-shadow:
@@ -864,633 +854,509 @@ section.info-form {
     font-size: 18px;
 }
 
-/* =========================================================
-   RESPONSIVE THÔNG TIN CÁ NHÂN
-========================================================= */
 
-/* =========================================================
-   DESKTOP LỚN >= 1200px
-========================================================= */
+/* ========================================
+   RESPONSIVE - ĐIỆN THOẠI 320PX
+   TRANG TÀI KHOẢN
+======================================== */
 
-@media (min-width: 1200px) {
+@media screen and (max-width: 320px) {
 
-    body {
-        margin-top: 100px;
-    }
-
-    .container {
-        width: min(1200px, calc(100% - 50px));
-        gap: 35px;
-        padding: 50px 0 70px;
-    }
-
-    .sidebar {
-        width: 280px;
-        min-height: 520px;
-        padding: 32px 24px;
-        border-radius: 20px;
-        top: 120px;
-    }
-
-    .membership-rank {
-        min-width: 150px;
-        padding: 10px 20px;
-        margin-bottom: 20px;
-        font-size: 14px;
-    }
-
-    .avatar-circle {
-        width: 105px;
-        height: 105px;
-        font-size: 36px;
-        margin-bottom: 30px;
-    }
-
-    .tab-btn,
-    .tab-btnn {
-        min-height: 50px;
-        padding: 13px 10px 13px 30px;
-        margin-bottom: 20px;
-        font-size: 16px;
-        gap: 9px;
-    }
-
-    section.info-form {
-        width: 700px;
-        padding: 40px 45px;
-        border-radius: 20px;
-    }
-
-    .info-form h2,
-    .address h2,
-    .overview h2 {
-        font-size: 29px;
-    }
-
-    .info-form .des,
-    .address .des,
-    .overview .des {
-        font-size: 15px;
-    }
-
-    .input-form {
-        margin-bottom: 20px;
-    }
-
-    .input-form label {
-        font-size: 15px;
-        margin-bottom: 8px;
-    }
-
-    .input-wrapper input,
-    .input-wrap input,
-    .address-form input,
-    #editAddressForm input,
-    .address-form select,
-    #editAddressForm select {
-        height: 48px;
-        font-size: 15px;
-        padding: 11px 16px;
-    }
-
-    .btn-save {
-        min-height: 46px;
-        padding: 11px 24px;
-        font-size: 15px;
-    }
-
-    .address-form,
-    #editAddressForm {
-        padding: 28px;
-    }
-
-    #addressList {
-        height: 500px;
-        max-height: 500px;
-        padding-right: 15px;
-    }
-
-    .address-item {
-        padding: 22px;
-        margin-bottom: 20px;
-    }
-
-    .address-name {
-        font-size: 21px;
-    }
-
-    .address-phone,
-    .address-detail,
-    .address-location {
-        font-size: 15px;
-    }
-
-    .address-default-label {
-        font-size: 13px;
-    }
-
-    .overview-grid {
-        gap: 25px;
-    }
-
-    .overview-card {
-        min-height: 170px;
-        padding: 27px;
-        gap: 20px;
-    }
-
-    .overview-icon {
-        width: 52px;
-        height: 52px;
-        font-size: 25px;
-    }
-
-    .overview-content h3 {
-        font-size: 18px;
-    }
-
-    .overview-content strong {
-        font-size: 24px;
-    }
-}
-
-/* =========================================================
-   LAPTOP 992px - 1199px
-========================================================= */
-
-@media (min-width: 992px) and (max-width: 1199px) {
-
-    body {
-        margin-top: 90px;
-    }
-
-    .container {
-        width: min(950px, calc(100% - 30px));
-        gap: 20px;
-        padding: 35px 0 50px;
-    }
-
-    .sidebar {
-        width: 240px;
-        min-height: 500px;
-        padding: 25px 18px;
-    }
-
-    .avatar-circle {
-        width: 90px;
-        height: 90px;
-        font-size: 30px;
-        margin-bottom: 25px;
-    }
-
-    .membership-rank {
-        min-width: 130px;
-        padding: 8px 15px;
-        font-size: 13px;
-    }
-
-    .tab-btn,
-    .tab-btnn {
-        min-height: 46px;
-        padding: 11px 12px 11px 22px;
-        margin-bottom: 15px;
-        font-size: 14px;
-    }
-
-    section.info-form {
-        width: calc(100% - 260px);
-        padding: 32px 30px;
-    }
-
-    .info-form h2,
-    .address h2,
-    .overview h2 {
-        font-size: 25px;
-    }
-
-    .info-form .des,
-    .address .des,
-    .overview .des {
-        font-size: 14px;
-    }
-
-    .overview-grid {
-        gap: 18px;
-    }
-
-    .overview-card {
-        min-height: 145px;
-        padding: 20px;
-        gap: 15px;
-    }
-
-    .overview-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 21px;
-    }
-
-    .overview-content h3 {
-        font-size: 16px;
-    }
-
-    .overview-content strong {
-        font-size: 21px;
-    }
-}
-
-
-/* =========================================================
-   TABLET 768px - 991px
-========================================================= */
-
-@media (min-width: 768px) and (max-width: 991px) {
-
-    body {
-        margin-top: 85px;
-    }
-
-    .container {
-        width: calc(100% - 30px);
-        gap: 18px;
-        padding: 30px 0 45px;
-    }
-
-    .sidebar {
-        width: 210px;
-        min-height: 480px;
-        padding: 22px 15px;
-        border-radius: 18px;
-        top: 105px;
-    }
-
-    .membership-rank {
-        min-width: 115px;
-        padding: 8px 10px;
-        font-size: 12px;
-        margin-bottom: 15px;
-    }
-
-    .avatar-circle {
-        width: 80px;
-        height: 80px;
-        font-size: 28px;
-        margin-bottom: 22px;
-    }
-
-    .tab-btn,
-    .tab-btnn {
-        min-height: 44px;
-        padding: 10px 8px 10px 15px;
-        margin-bottom: 13px;
-        font-size: 13px;
-        gap: 6px;
-    }
-
-    section.info-form {
-        width: calc(100% - 228px);
-        padding: 28px 24px;
-        border-radius: 18px;
-    }
-
-    .info-form h2,
-    .address h2,
-    .overview h2 {
-        font-size: 23px;
-    }
-
-    .info-form .des,
-    .address .des,
-    .overview .des {
-        font-size: 13px;
-        margin-bottom: 22px;
-    }
-
-    .input-form {
-        margin-bottom: 15px;
-    }
-
-    .input-form label {
-        font-size: 14px;
-        margin-bottom: 6px;
-    }
-
-    .input-wrapper input,
-    .input-wrap input,
-    .address-form input,
-    #editAddressForm input,
-    .address-form select,
-    #editAddressForm select {
-        height: 43px;
-        font-size: 13px;
-        padding: 9px 13px;
-    }
-
-    .btn-save {
-        min-height: 42px;
-        padding: 9px 18px;
-        font-size: 14px;
-    }
-
-    .address-form,
-    #editAddressForm {
-        padding: 20px;
-    }
-
-    #addressList {
-        height: 400px;
-        max-height: 400px;
-        padding-right: 10px;
-    }
-
-    .address-item {
-        padding: 17px;
-        margin-bottom: 14px;
-    }
-
-    .address-name {
-        font-size: 18px;
-        margin-bottom: 10px;
-    }
-
-    .address-phone,
-    .address-detail,
-    .address-location {
-        font-size: 13px;
-        margin-left: 27px;
-    }
-
-    .address-default-label {
-        margin-left: 27px;
-        font-size: 12px;
-    }
-
-    .overview-grid {
-        gap: 15px;
-    }
-
-    .overview-card {
-        min-height: 135px;
-        padding: 18px;
-        gap: 12px;
-    }
-
-    .overview-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 19px;
-        border-radius: 12px;
-    }
-
-    .overview-content h3 {
-        font-size: 14px;
-    }
-
-    .overview-content strong {
-        font-size: 19px;
-    }
-}
-
-
-/* =========================================================
-   ĐIỆN THOẠI NGANG 576px - 767px
-========================================================= */
-
-@media (min-width: 576px) and (max-width: 767px) {
-
+    /* TOÀN TRANG */
     body {
         margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
     }
 
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 50px;
+        padding: 7px 10px;
+        gap: 5px;
+    }
+
+    .nav-links {
+        gap: 3px;
+    }
+
+    .nav-links a {
+        margin: 0 3px;
+        font-size: 9px;
+    }
+
+    .nav-icons {
+        gap: 10px;
+    }
+
+    .nav-icons i {
+        font-size: 14px;
+    }
+
+    .user-circle {
+        width: 27px;
+        height: 27px;
+        font-size: 12px;
+    }
+
+    .btn-logout {
+        padding: 6px 9px;
+        font-size: 9px;
+    }
+
+    /* KHUNG CHÍNH */
     .container {
-        width: calc(100% - 24px);
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 18px;
-        padding: 20px 0 35px;
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 18px 10px 35px;
     }
 
+    /* SIDEBAR */
     .sidebar {
-        position: relative;
-        top: auto;
+        position: static;
         width: 100%;
         min-height: auto;
-        padding: 18px 15px;
-        border-radius: 18px;
-    }
-
-    .membership-rank {
-        min-width: 125px;
-        padding: 7px 14px;
-        margin-bottom: 15px;
-        font-size: 12px;
-    }
-
-    .avatar-circle {
-        width: 75px;
-        height: 75px;
-        font-size: 27px;
-        margin-bottom: 18px;
-    }
-
-    .sidebar {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
+        padding: 15px 10px;
+        border-radius: 14px;
         align-items: center;
     }
 
-    .membership-rank {
-        grid-column: 1 / -1;
-        justify-self: center;
-    }
-
+    /* ẢNH ĐẠI DIỆN */
     .avatar-circle {
-        grid-column: 1 / -1;
-        justify-self: center;
+        width: 65px;
+        height: 65px;
+        font-size: 23px;
+        margin-bottom: 15px;
+        border-width: 3px;
     }
 
+    /* CÁC NÚT TAB */
     .tab-btn,
     .tab-btnn {
-        width: 100%;
-        min-height: 43px;
-        padding: 8px 5px;
-        margin-bottom: 0;
+        width: 55%;
+        min-height: 36px;
+        padding: 8px 10px;
+        margin: 0 auto 9px;
+        border-radius: 18px;
+        font-size: 11px;
+        line-height: 1.3;
+        gap: 6px;
         justify-content: center;
-        text-align: center;
-        font-size: 12px;
-        border-radius: 20px;
     }
 
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* KHUNG THÔNG TIN */
     section.info-form {
         width: 100%;
-        padding: 25px 22px;
-        border-radius: 18px;
+        min-width: 0;
+        margin: 0;
+        padding: 20px 12px;
+        border-radius: 14px;
+        overflow: hidden;
     }
 
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* TIÊU ĐỀ */
     .info-form h2,
     .address h2,
     .overview h2 {
-        font-size: 23px;
+        font-size: 19px;
+        line-height: 1.35;
+        margin: 0 0 7px;
     }
 
     .info-form .des,
     .address .des,
     .overview .des {
-        font-size: 13px;
-        margin-bottom: 22px;
+        font-size: 11px;
+        line-height: 1.5;
+        margin: 0 0 18px;
     }
 
+    /* CÁC Ô NHẬP */
     .input-form {
-        margin-bottom: 15px;
+        width: 100%;
+        margin-bottom: 13px;
     }
 
     .input-form label {
-        font-size: 14px;
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
     }
 
     .input-wrapper input,
-    .input-wrap input,
+    .input-wrap input {
+        width: 100%;
+        height: 38px;
+        padding: 8px 10px;
+        font-size: 11px;
+        border-radius: 14px;
+    }
+
+    .input-wrap input {
+        padding-right: 35px;
+    }
+
+    .toggle-password {
+        right: 11px;
+        font-size: 12px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 36px;
+        padding: 8px 15px;
+        font-size: 11px;
+        gap: 5px;
+        border-radius: 20px;
+    }
+
+    /* FORM THÊM ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        margin-top: 13px;
+        padding: 12px 9px;
+        border-radius: 13px;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 12px;
+    }
+
     .address-form input,
     #editAddressForm input,
     .address-form select,
     #editAddressForm select {
-        height: 43px;
-        font-size: 13px;
+        width: 100%;
+        height: 38px;
+        padding: 8px 10px;
+        font-size: 11px;
+        border-radius: 13px;
     }
 
-    .address-form,
-    #editAddressForm {
-        padding: 18px;
+    /* ĐỊA CHỈ MẶC ĐỊNH */
+    .address-default {
+        gap: 6px;
+        margin-top: 9px;
+        margin-bottom: 14px;
     }
 
+    .address-default input {
+        width: 14px;
+        height: 14px;
+    }
+
+    .address-default label {
+        font-size: 10px;
+    }
+
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
+    .address-buttons {
+        justify-content: center;
+        gap: 7px;
+    }
+
+    .address-buttons button {
+        min-height: 34px;
+        padding: 7px 11px;
+        font-size: 10px;
+    }
+
+    /* DANH SÁCH ĐỊA CHỈ */
     #addressList {
-        height: 400px;
-        max-height: 400px;
-        padding-right: 8px;
+        width: 100%;
+        height: 350px;
+        max-height: 350px;
+        margin-top: 15px;
+        padding: 7px 6px 5px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
+    #addressList::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
     .address-item {
-        padding: 16px;
+        width: 100%;
+        padding: 12px 9px;
+        margin-bottom: 12px;
+        border-radius: 13px;
     }
 
     .address-name {
-        font-size: 18px;
+        font-size: 13px;
+        gap: 6px;
+        margin-bottom: 9px;
+    }
+
+    .address-name i {
+        font-size: 13px;
     }
 
     .address-phone,
     .address-detail,
     .address-location {
-        font-size: 13px;
-        margin-left: 27px;
+        font-size: 10px;
+        margin: 0 0 7px 19px;
+        gap: 6px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 12px;
+    }
+
+    .address-content span i {
+        font-size: 11px;
+        padding-bottom: 3px;
     }
 
     .address-default-label {
-        margin-left: 27px;
+        gap: 4px;
+        padding: 5px 8px;
+        font-size: 9px;
+        margin: 4px 0 2px 19px;
     }
 
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
+    .address-actions {
+        gap: 6px;
+        margin-top: 10px;
+        padding-top: 9px;
+    }
+
+    .btn-edit-address,
+    .btn-delete-address {
+        min-height: 32px;
+        padding: 6px 9px;
+        font-size: 9px;
+        border-radius: 16px;
+    }
+
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 3px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 11px;
+        padding: 20px 10px;
+        border-radius: 13px;
+    }
+
+    /* TỔNG QUAN */
     .overview-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
+        width: 100%;
     }
 
     .overview-card {
-        min-height: 125px;
-        padding: 15px;
-        gap: 10px;
+        width: 100%;
+        min-height: 95px;
+        padding: 13px 10px;
+        gap: 12px;
+        border-radius: 13px;
     }
 
     .overview-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 11px;
+        font-size: 17px;
+    }
+
+    .overview-content {
+        min-width: 0;
     }
 
     .overview-content h3 {
-        font-size: 13px;
+        font-size: 12px;
+        margin-bottom: 5px;
     }
 
     .overview-content strong {
-        font-size: 18px;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 115px;
+        padding: 7px 12px;
+        margin-bottom: 12px;
+        gap: 4px;
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
+        font-size: 14px;
     }
 }
 
+/* ========================================
+   RESPONSIVE - ĐIỆN THOẠI 375PX
+   TRANG TÀI KHOẢN
+======================================== */
 
-/* =========================================================
-   ĐIỆN THOẠI 400px - 575px
-========================================================= */
+@media screen and (min-width: 321px) and (max-width: 376px) {
 
-@media (max-width: 575px) {
-
+    /* TOÀN TRANG */
     body {
-        margin-top: 115px;
+        margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
     }
 
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 52px;
+        padding: 8px 12px;
+        gap: 6px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links a {
+        margin: 0 4px;
+        font-size: 10px;
+    }
+
+    .nav-icons {
+        gap: 12px;
+    }
+
+    .nav-icons i {
+        font-size: 15px;
+    }
+
+    .user-circle {
+        width: 29px;
+        height: 29px;
+        font-size: 13px;
+    }
+
+    .btn-logout {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    /* KHUNG CHÍNH */
     .container {
-        width: calc(100% - 20px);
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 15px;
-        padding: 15px 0 30px;
+        justify-content: flex-start;
+        gap: 16px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 12px 38px;
     }
 
+    /* SIDEBAR */
     .sidebar {
-        position: relative;
-        top: auto;
+        position: static;
         width: 100%;
         min-height: auto;
-        padding: 18px 12px;
-        border-radius: 16px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-bottom: 10px;
+        padding: 17px 12px;
+        border-radius: 15px;
+        align-items: center;
     }
 
-    .membership-rank {
-        grid-column: 1 / -1;
-        justify-self: center;
-        min-width: 120px;
-        padding: 7px 13px;
-        margin-bottom: 4px;
-        font-size: 12px;
-    }
-
+    /* ẢNH ĐẠI DIỆN */
     .avatar-circle {
-        grid-column: 1 / -1;
-        justify-self: center;
         width: 70px;
         height: 70px;
         font-size: 25px;
-        margin-bottom: 8px;
+        margin-bottom: 16px;
+        border-width: 3px;
     }
 
+    /* CÁC NÚT TAB */
     .tab-btn,
     .tab-btnn {
-        width: 100%;
-        min-height: 44px;
-        padding: 8px 5px;
-        margin-bottom: 0;
-        justify-content: center;
-        text-align: center;
+        width: 55%;
+        min-height: 38px;
+        padding: 9px 11px;
+        margin: 0 auto 10px;
+        border-radius: 19px;
         font-size: 12px;
-        border-radius: 20px;
-        line-height: 1.25;
+        line-height: 1.3;
+        gap: 7px;
+        justify-content: center;
     }
 
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* KHUNG THÔNG TIN */
     section.info-form {
         width: 100%;
-        padding: 23px 16px;
-        border-radius: 16px;
+        min-width: 0;
+        margin: 0;
+        padding: 23px 15px;
+        border-radius: 15px;
+        overflow: hidden;
     }
 
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* TIÊU ĐỀ */
     .info-form h2,
     .address h2,
     .overview h2 {
-        font-size: 21px;
-        margin-bottom: 7px;
+        font-size: 20px;
+        line-height: 1.35;
+        margin: 0 0 8px;
     }
 
     .info-form .des,
@@ -1498,57 +1364,458 @@ section.info-form {
     .overview .des {
         font-size: 12px;
         line-height: 1.5;
-        margin-bottom: 20px;
+        margin: 0 0 19px;
     }
 
+    /* CÁC Ô NHẬP */
     .input-form {
+        width: 100%;
         margin-bottom: 14px;
     }
 
     .input-form label {
+        font-size: 12px;
+        margin-bottom: 7px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
+    }
+
+    .input-wrapper input,
+    .input-wrap input {
+        width: 100%;
+        height: 40px;
+        padding: 9px 11px;
+        font-size: 12px;
+        border-radius: 15px;
+    }
+
+    .input-wrap input {
+        padding-right: 37px;
+    }
+
+    .toggle-password {
+        right: 12px;
+        font-size: 13px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 38px;
+        padding: 9px 17px;
+        font-size: 12px;
+        gap: 6px;
+        border-radius: 21px;
+    }
+
+    /* FORM THÊM ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        margin-top: 14px;
+        padding: 14px 11px;
+        border-radius: 14px;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 13px;
+    }
+
+    .address-form input,
+    #editAddressForm input,
+    .address-form select,
+    #editAddressForm select {
+        width: 100%;
+        height: 40px;
+        padding: 9px 11px;
+        font-size: 12px;
+        border-radius: 14px;
+    }
+
+    /* ĐỊA CHỈ MẶC ĐỊNH */
+    .address-default {
+        gap: 7px;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    .address-default input {
+        width: 15px;
+        height: 15px;
+    }
+
+    .address-default label {
+        font-size: 11px;
+    }
+
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
+    .address-buttons {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .address-buttons button {
+        min-height: 36px;
+        padding: 8px 13px;
+        font-size: 11px;
+    }
+
+    /* DANH SÁCH ĐỊA CHỈ */
+    #addressList {
+        width: 100%;
+        height: 370px;
+        max-height: 370px;
+        margin-top: 16px;
+        padding: 8px 7px 6px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    #addressList::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
+    .address-item {
+        width: 100%;
+        padding: 13px 10px;
+        margin-bottom: 13px;
+        border-radius: 14px;
+    }
+
+    .address-name {
+        font-size: 14px;
+        gap: 7px;
+        margin-bottom: 10px;
+    }
+
+    .address-name i {
+        font-size: 14px;
+    }
+
+    .address-phone,
+    .address-detail,
+    .address-location {
+        font-size: 11px;
+        margin: 0 0 8px 20px;
+        gap: 7px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 13px;
+    }
+
+    .address-content span i {
+        font-size: 12px;
+        padding-bottom: 3px;
+    }
+
+    .address-default-label {
+        gap: 5px;
+        padding: 6px 9px;
+        font-size: 10px;
+        margin: 5px 0 3px 20px;
+    }
+
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
+    .address-actions {
+        gap: 7px;
+        margin-top: 11px;
+        padding-top: 10px;
+    }
+
+    .btn-edit-address,
+    .btn-delete-address {
+        min-height: 34px;
+        padding: 7px 10px;
+        font-size: 10px;
+        border-radius: 17px;
+    }
+
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 4px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 12px;
+        padding: 22px 11px;
+        border-radius: 14px;
+    }
+
+    /* TỔNG QUAN */
+    .overview-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+    }
+
+    .overview-card {
+        width: 100%;
+        min-height: 100px;
+        padding: 14px 12px;
+        gap: 13px;
+        border-radius: 14px;
+    }
+
+    .overview-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .overview-content {
+        min-width: 0;
+    }
+
+    .overview-content h3 {
         font-size: 13px;
         margin-bottom: 6px;
     }
 
+    .overview-content strong {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 125px;
+        padding: 8px 13px;
+        margin-bottom: 13px;
+        gap: 5px;
+        font-size: 11px;
+        letter-spacing: 0;
+    }
+
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
+        font-size: 15px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - ĐIỆN THOẠI 425PX
+   TRANG TÀI KHOẢN
+======================================== */
+
+@media screen and (min-width: 377px) and (max-width: 426px) {
+
+    /* TOÀN TRANG */
+    body {
+        margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 54px;
+        padding: 9px 14px;
+        gap: 7px;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-links a {
+        margin: 0 5px;
+        font-size: 11px;
+    }
+
+    .nav-icons {
+        gap: 14px;
+    }
+
+    .nav-icons i {
+        font-size: 16px;
+    }
+
+    .user-circle {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    /* KHUNG CHÍNH */
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 18px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 22px 14px 40px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        padding: 19px 14px;
+        border-radius: 16px;
+        align-items: center;
+    }
+
+    /* ẢNH ĐẠI DIỆN */
+    .avatar-circle {
+        width: 75px;
+        height: 75px;
+        font-size: 27px;
+        margin-bottom: 17px;
+        border-width: 3px;
+    }
+
+    /* CÁC NÚT TAB */
+    .tab-btn,
+    .tab-btnn {
+        width: 50%;
+        min-height: 40px;
+        padding: 10px 12px;
+        margin: 0 auto 11px;
+        border-radius: 20px;
+        font-size: 13px;
+        line-height: 1.3;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* KHUNG THÔNG TIN */
+    section.info-form {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 26px 18px;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* TIÊU ĐỀ */
+    .info-form h2,
+    .address h2,
+    .overview h2 {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 0 0 9px;
+    }
+
+    .info-form .des,
+    .address .des,
+    .overview .des {
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0 0 20px;
+    }
+
+    /* CÁC Ô NHẬP */
+    .input-form {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .input-form label {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
+    }
+
     .input-wrapper input,
-    .input-wrap input,
+    .input-wrap input {
+        width: 100%;
+        height: 42px;
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 16px;
+    }
+
+    .input-wrap input {
+        padding-right: 39px;
+    }
+
+    .toggle-password {
+        right: 13px;
+        font-size: 14px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 40px;
+        padding: 10px 19px;
+        font-size: 13px;
+        gap: 7px;
+        border-radius: 22px;
+    }
+
+    /* FORM THÊM ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        margin-top: 15px;
+        padding: 16px 13px;
+        border-radius: 15px;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 14px;
+    }
+
     .address-form input,
     #editAddressForm input,
     .address-form select,
     #editAddressForm select {
         width: 100%;
         height: 42px;
-        padding: 9px 13px;
+        padding: 10px 12px;
         font-size: 13px;
-        border-radius: 18px;
-    }
-
-    .input-wrap input {
-        padding-right: 40px;
-    }
-
-    .toggle-password {
-        right: 14px;
-    }
-
-    .btn-save {
-        min-height: 41px;
-        padding: 9px 17px;
-        font-size: 13px;
-        border-radius: 21px;
-    }
-
-    .address-form,
-    #editAddressForm {
-        margin-top: 15px;
-        padding: 16px;
         border-radius: 15px;
     }
 
+    /* ĐỊA CHỈ MẶC ĐỊNH */
     .address-default {
-        gap: 7px;
-        margin-top: 10px;
-        margin-bottom: 17px;
+        gap: 8px;
+        margin-top: 11px;
+        margin-bottom: 16px;
     }
 
     .address-default input {
@@ -1560,37 +1827,52 @@ section.info-form {
         font-size: 12px;
     }
 
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
     .address-buttons {
         justify-content: center;
-        gap: 8px;
+        gap: 9px;
     }
 
     .address-buttons button {
-        min-height: 39px;
-        padding: 8px 14px;
+        min-height: 38px;
+        padding: 9px 14px;
         font-size: 12px;
     }
 
+    /* DANH SÁCH ĐỊA CHỈ */
     #addressList {
+        width: 100%;
         height: 390px;
         max-height: 390px;
-        margin-top: 18px;
-        padding-right: 6px;
+        margin-top: 17px;
+        padding: 9px 8px 7px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
+    #addressList::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
     .address-item {
-        padding: 14px;
-        margin-bottom: 12px;
+        width: 100%;
+        padding: 14px 11px;
+        margin-bottom: 14px;
         border-radius: 15px;
     }
 
     .address-name {
-        font-size: 17px;
-        margin-bottom: 10px;
+        font-size: 15px;
         gap: 8px;
+        margin-bottom: 11px;
     }
 
-    .address-content i {
+    .address-name i {
         font-size: 15px;
     }
 
@@ -1598,19 +1880,31 @@ section.info-form {
     .address-detail,
     .address-location {
         font-size: 12px;
-        margin-left: 23px;
+        margin: 0 0 9px 21px;
         gap: 8px;
         line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 14px;
+    }
+
+    .address-content span i {
+        font-size: 13px;
+        padding-bottom: 3px;
     }
 
     .address-default-label {
-        margin-left: 23px;
-        padding: 5px 10px;
+        gap: 6px;
+        padding: 7px 10px;
         font-size: 11px;
+        margin: 6px 0 4px 21px;
     }
 
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
     .address-actions {
-        gap: 7px;
+        gap: 8px;
         margin-top: 12px;
         padding-top: 11px;
     }
@@ -1618,323 +1912,1421 @@ section.info-form {
     .btn-edit-address,
     .btn-delete-address {
         min-height: 36px;
-        padding: 7px 12px;
+        padding: 8px 11px;
         font-size: 11px;
+        border-radius: 18px;
     }
 
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 4px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 13px;
+        padding: 24px 12px;
+        border-radius: 15px;
+    }
+
+    /* TỔNG QUAN */
     .overview-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        width: 100%;
     }
 
     .overview-card {
+        width: 100%;
         min-height: 105px;
-        padding: 16px;
+        padding: 15px 13px;
         gap: 14px;
         border-radius: 15px;
     }
 
     .overview-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        font-size: 18px;
-        flex-shrink: 0;
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        border-radius: 13px;
+        font-size: 19px;
+    }
+
+    .overview-content {
+        min-width: 0;
     }
 
     .overview-content h3 {
         font-size: 14px;
-        margin-bottom: 5px;
+        margin-bottom: 7px;
     }
 
     .overview-content strong {
-        font-size: 19px;
+        font-size: 18px;
+        overflow-wrap: anywhere;
     }
 
-    .no-address {
-        padding: 25px 12px;
-        font-size: 13px;
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 135px;
+        padding: 9px 14px;
+        margin-bottom: 14px;
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
+        font-size: 16px;
     }
 }
 
+/* ========================================
+   RESPONSIVE - TABLET 768PX
+   TRANG TÀI KHOẢN
+   SIDEBAR TRÁI - NỘI DUNG PHẢI
+======================================== */
 
-/* =========================================================
-   ĐIỆN THOẠI NHỎ <=399px
-========================================================= */
+@media screen and (min-width: 427px) and (max-width: 768px) {
 
-@media (max-width: 399px) {
-
+    /* TOÀN TRANG */
     body {
         margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
     }
 
-    .container {
-        width: calc(100% - 14px);
-        gap: 12px;
-        padding-top: 12px;
-    }
-
-    .sidebar {
-        padding: 15px 8px;
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 55px;
+        padding: 9px 15px;
         gap: 8px;
-        border-radius: 14px;
-        margin-bottom: 10px;
     }
 
-    .membership-rank {
-        min-width: 110px;
-        padding: 6px 10px;
-        font-size: 11px;
+    .nav-links {
+        gap: 8px;
     }
 
+    .nav-links a {
+        margin: 0 5px;
+        font-size: 12px;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .nav-icons i {
+        font-size: 17px;
+    }
+
+    .user-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    /* KHUNG CHÍNH */
+    main.container {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 25px 18px 45px;
+        box-sizing: border-box;
+    }
+
+    /* SIDEBAR */
+    main.container>.sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        position: static;
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+        min-height: 510px;
+        padding: 22px 14px;
+        border-radius: 17px;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+    /* ẢNH ĐẠI DIỆN */
     .avatar-circle {
-        width: 62px;
-        height: 62px;
-        font-size: 22px;
+        width: 78px;
+        height: 78px;
+        font-size: 28px;
+        margin-bottom: 18px;
+        border-width: 3px;
     }
 
+    /* CÁC NÚT TAB */
     .tab-btn,
     .tab-btnn {
+        width: 90%;
         min-height: 42px;
-        padding: 7px 3px;
+        padding: 10px 9px;
+        margin: 0 auto 12px;
+        border-radius: 22px;
+        font-size: 12px;
+        line-height: 1.4;
+        gap: 8px;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 135px;
+        max-width: 100%;
+        padding: 9px 12px;
+        margin-bottom: 15px;
+        gap: 6px;
         font-size: 11px;
-        border-radius: 18px;
+        letter-spacing: 0;
+        box-sizing: border-box;
     }
 
-    section.info-form {
-        padding: 20px 12px;
-        border-radius: 14px;
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
+        font-size: 16px;
     }
 
+    /* KHUNG THÔNG TIN BÊN PHẢI */
+    main.container>section.info-form {
+        display: block;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        padding: 27px 20px;
+        border-radius: 17px;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    /* CÁC KHUNG NỘI DUNG */
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* TIÊU ĐỀ */
     .info-form h2,
     .address h2,
     .overview h2 {
-        font-size: 19px;
+        font-size: 22px;
+        line-height: 1.35;
+        margin: 0 0 10px;
     }
 
     .info-form .des,
     .address .des,
     .overview .des {
-        font-size: 11px;
-        margin-bottom: 17px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0 0 20px;
     }
 
+    /* CÁC Ô NHẬP */
     .input-form {
-        margin-bottom: 12px;
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 16px;
+        box-sizing: border-box;
     }
 
     .input-form label {
-        font-size: 12px;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     .input-wrapper input,
-    .input-wrap input,
+    .input-wrap input {
+        width: 100%;
+        height: 43px;
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    .input-wrap input {
+        padding-right: 40px;
+    }
+
+    .toggle-password {
+        right: 13px;
+        font-size: 14px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 41px;
+        padding: 10px 19px;
+        font-size: 13px;
+        gap: 7px;
+        border-radius: 22px;
+    }
+
+    /* ========================================
+       ĐỊA CHỈ CÁ NHÂN
+    ======================================== */
+
+    .address {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NÚT THÊM ĐỊA CHỈ */
+    #btnAddAddress {
+        margin-bottom: 12px;
+    }
+
+    /* FORM THÊM VÀ CHỈNH SỬA ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        min-width: 0;
+        margin-top: 16px;
+        padding: 17px 14px;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 15px;
+    }
+
     .address-form input,
     #editAddressForm input,
     .address-form select,
     #editAddressForm select {
-        height: 40px;
-        padding: 8px 11px;
+        width: 100%;
+        height: 43px;
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    /* ĐỊA CHỈ MẶC ĐỊNH */
+    .address-default {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 11px;
+        margin-bottom: 16px;
+    }
+
+    .address-default input {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .address-default label {
         font-size: 12px;
-        border-radius: 17px;
     }
 
-    .btn-save {
-        min-height: 39px;
-        padding: 8px 14px;
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
+    .address-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .address-buttons button {
+        min-height: 38px;
+        padding: 9px 14px;
         font-size: 12px;
     }
 
-    .address-form,
-    #editAddressForm {
-        padding: 13px;
-        border-radius: 13px;
-    }
-
+    /* DANH SÁCH ĐỊA CHỈ */
     #addressList {
-        height: 360px;
-        max-height: 360px;
+        width: 100%;
+        min-width: 0;
+        height: 390px;
+        max-height: 390px;
+        margin-top: 17px;
+        padding: 9px 8px 7px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-sizing: border-box;
     }
 
+    #addressList::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
     .address-item {
-        padding: 12px;
-        border-radius: 13px;
+        width: 100%;
+        min-width: 0;
+        padding: 14px 12px;
+        margin-bottom: 14px;
+        border-radius: 15px;
+        box-sizing: border-box;
     }
 
     .address-name {
+        font-size: 15px;
+        gap: 8px;
+        margin-bottom: 11px;
+    }
+
+    .address-name i {
         font-size: 15px;
     }
 
     .address-phone,
     .address-detail,
     .address-location {
-        font-size: 11px;
-        margin-left: 20px;
+        font-size: 12px;
+        margin: 0 0 9px 21px;
+        gap: 8px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 14px;
+    }
+
+    .address-content span i {
+        font-size: 13px;
+        padding-bottom: 3px;
     }
 
     .address-default-label {
-        margin-left: 20px;
-        font-size: 10px;
-        padding: 4px 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        font-size: 11px;
+        margin: 6px 0 4px 21px;
     }
 
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
     .address-actions {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 11px;
     }
 
     .btn-edit-address,
     .btn-delete-address {
-        width: 100%;
-        min-height: 35px;
+        min-height: 36px;
+        padding: 8px 11px;
         font-size: 11px;
+        border-radius: 18px;
+    }
+
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 4px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 13px;
+        padding: 24px 12px;
+        border-radius: 15px;
+    }
+
+    /* ========================================
+       TỔNG QUAN
+    ======================================== */
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
     }
 
     .overview-card {
-        min-height: 95px;
-        padding: 13px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 105px;
+        padding: 15px 12px;
+        gap: 12px;
+        border-radius: 15px;
+        box-sizing: border-box;
     }
 
     .overview-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        border-radius: 13px;
+        font-size: 19px;
+    }
+
+    .overview-content {
+        min-width: 0;
+    }
+
+    .overview-content h3 {
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .overview-content strong {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - TABLET 1024PX
+   TRANG TÀI KHOẢN
+   SIDEBAR TRÁI - NỘI DUNG PHẢI
+======================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    /* TOÀN TRANG */
+    body {
+        margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 58px;
+        padding: 10px 20px;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        margin: 0 6px;
+        font-size: 13px;
+    }
+
+    .nav-icons {
+        gap: 18px;
+    }
+
+    .nav-icons i {
+        font-size: 18px;
+    }
+
+    .user-circle {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .btn-logout {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    /* KHUNG CHÍNH */
+    main.container {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 20px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 30px 25px 50px;
+        box-sizing: border-box;
+    }
+
+    /* SIDEBAR */
+    main.container>.sidebar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        position: static;
+        width: 250px;
+        min-width: 250px;
+        max-width: 250px;
+        min-height: 530px;
+        padding: 25px 17px;
+        border-radius: 17px;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+    /* ẢNH ĐẠI DIỆN */
+    .avatar-circle {
+        width: 88px;
+        height: 88px;
+        font-size: 32px;
+        margin-bottom: 20px;
+        border-width: 3px;
+    }
+
+    /* CÁC NÚT TAB */
+    .tab-btn,
+    .tab-btnn {
+        width: 90%;
+        min-height: 45px;
+        padding: 11px 12px;
+        margin: 0 auto 13px;
+        border-radius: 22px;
+        font-size: 13px;
+        line-height: 1.4;
+        gap: 9px;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 150px;
+        max-width: 100%;
+        padding: 10px 14px;
+        margin-bottom: 17px;
+        gap: 7px;
+        font-size: 12px;
+        letter-spacing: 0;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
+        font-size: 18px;
+    }
+
+    /* KHUNG THÔNG TIN BÊN PHẢI */
+    main.container>section.info-form {
+        display: block;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        padding: 32px 28px;
+        border-radius: 17px;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    /* CÁC KHUNG NỘI DUNG */
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* TIÊU ĐỀ */
+    .info-form h2,
+    .address h2,
+    .overview h2 {
+        font-size: 24px;
+        line-height: 1.35;
+        margin: 0 0 12px;
+        text-align: center;
+    }
+
+    .info-form .des,
+    .address .des,
+    .overview .des {
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 22px;
+    }
+
+    /* CÁC Ô NHẬP */
+    .input-form {
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 18px;
+        box-sizing: border-box;
+    }
+
+    .input-form label {
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .input-wrapper input,
+    .input-wrap input {
+        width: 100%;
+        height: 46px;
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    .input-wrap input {
+        padding-right: 43px;
+    }
+
+    .toggle-password {
+        right: 15px;
+        font-size: 15px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 44px;
+        padding: 11px 22px;
+        font-size: 14px;
+        gap: 8px;
+        border-radius: 22px;
+    }
+
+    /* ========================================
+       ĐỊA CHỈ CÁ NHÂN
+    ======================================== */
+
+    .address {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* NÚT THÊM ĐỊA CHỈ */
+    #btnAddAddress {
+        margin-bottom: 14px;
+    }
+
+    /* FORM THÊM VÀ CHỈNH SỬA ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        min-width: 0;
+        margin-top: 18px;
+        padding: 21px 18px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 17px;
+    }
+
+    .address-form input,
+    #editAddressForm input,
+    .address-form select,
+    #editAddressForm select {
+        width: 100%;
+        height: 46px;
+        padding: 11px 14px;
+        font-size: 14px;
+        border-radius: 15px;
+        box-sizing: border-box;
+    }
+
+    /* ĐỊA CHỈ MẶC ĐỊNH */
+    .address-default {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 13px;
+        margin-bottom: 18px;
+    }
+
+    .address-default input {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+    }
+
+    .address-default label {
+        font-size: 13px;
+    }
+
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
+    .address-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .address-buttons button {
+        min-height: 41px;
+        padding: 10px 17px;
+        font-size: 13px;
+    }
+
+    /* DANH SÁCH ĐỊA CHỈ */
+    #addressList {
+        width: 100%;
+        min-width: 0;
+        height: 420px;
+        max-height: 420px;
+        margin-top: 19px;
+        padding: 10px 9px 8px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    #addressList::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
+    .address-item {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 15px;
+        margin-bottom: 15px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .address-name {
+        font-size: 16px;
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .address-name i {
+        font-size: 16px;
+    }
+
+    .address-phone,
+    .address-detail,
+    .address-location {
+        font-size: 13px;
+        margin: 0 0 10px 23px;
+        gap: 9px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 15px;
+    }
+
+    .address-content span i {
+        font-size: 14px;
+        padding-bottom: 3px;
+    }
+
+    .address-default-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        font-size: 12px;
+        margin: 7px 0 5px 23px;
+    }
+
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
+    .address-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 13px;
+        padding-top: 12px;
+    }
+
+    .btn-edit-address,
+    .btn-delete-address {
+        min-height: 39px;
+        padding: 9px 13px;
+        font-size: 12px;
+        border-radius: 19px;
+    }
+
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 5px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 14px;
+        padding: 27px 15px;
+        border-radius: 16px;
+    }
+
+    /* ========================================
+       TỔNG QUAN
+    ======================================== */
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .overview-card {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 115px;
+        padding: 17px 15px;
+        gap: 14px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .overview-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 14px;
+        font-size: 21px;
+    }
+
+    .overview-content {
+        min-width: 0;
+    }
+
+    .overview-content h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .overview-content strong {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE - DESKTOP 1440PX
+   TRANG TÀI KHOẢN
+   SIDEBAR TRÁI - NỘI DUNG PHẢI
+======================================== */
+
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+
+    /* TOÀN TRANG */
+    body {
+        margin-top: 110px;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* THANH NAVBAR */
+    .navbar {
+        width: 100%;
+        min-height: 65px;
+        padding: 12px 35px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .nav-icons {
+        gap: 22px;
+    }
+
+    .nav-icons i {
+        font-size: 20px;
+    }
+
+    .user-circle {
         width: 38px;
         height: 38px;
         font-size: 16px;
     }
 
-    .overview-content h3 {
-        font-size: 13px;
+    .btn-logout {
+        padding: 10px 17px;
+        font-size: 14px;
     }
 
-    .overview-content strong {
-        font-size: 17px;
-    }
-}
-
-
-/* =========================================================
-   ĐIỆN THOẠI CỰC NHỎ <=350px
-========================================================= */
-
-@media (max-width: 350px) {
-
-    body {
-        margin-top: 110px;
+    main.container {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 28px;
     }
 
-    .container {
-        width: calc(100% - 10px);
-        padding-top: 10px;
+    main.container>.sidebar {
+        position: relative;
+        top: 0;
+        transform: none;
+        align-self: flex-start;
+        margin-top: 0;
     }
 
-    .sidebar {
-        padding: 12px 6px;
-        gap: 6px;
-        margin-bottom: 10px;
+    main.container>section.info-form {
+        position: relative;
+        top: 0;
+        transform: none;
+        align-self: flex-start;
+        margin-top: 0;
     }
 
-    .membership-rank {
-        min-width: 100px;
-        padding: 5px 8px;
-        font-size: 10px;
-    }
-
+    /* ẢNH ĐẠI DIỆN */
     .avatar-circle {
-        width: 57px;
-        height: 57px;
+        width: 100px;
+        height: 100px;
+        font-size: 36px;
+        margin-bottom: 22px;
+        border-width: 3px;
+    }
+
+    /* CÁC NÚT TAB */
+    .tab-btn,
+    .tab-btnn {
+        width: 90%;
+        min-height: 48px;
+        padding: 12px 15px;
+        margin: 0 auto 15px;
+        border-radius: 24px;
+        font-size: 14px;
+        line-height: 1.4;
+        gap: 10px;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .tab-btn:last-child,
+    .tab-btnn:last-child {
+        margin-bottom: 0;
+    }
+
+    /* HẠNG THÀNH VIÊN */
+    .membership-rank {
+        min-width: 165px;
+        max-width: 100%;
+        padding: 11px 16px;
+        margin-bottom: 20px;
+        gap: 8px;
+        font-size: 13px;
+        letter-spacing: 0;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .membership-rank.rank-dong::before,
+    .membership-rank.rank-bac::before,
+    .membership-rank.rank-vang::before,
+    .membership-rank.rank-kim-cuong::before {
         font-size: 20px;
     }
 
-    .tab-btn,
-    .tab-btnn {
-        min-height: 40px;
-        padding: 6px 2px;
-        font-size: 10px;
+    /* KHUNG THÔNG TIN BÊN PHẢI */
+    main.container>section.info-form {
+        display: block;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        align-self: stretch;
+        margin: 0;
+        padding: 38px 40px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-sizing: border-box;
     }
 
-    section.info-form {
-        padding: 17px 10px;
+    /* CÁC KHUNG NỘI DUNG */
+    .profile,
+    .change,
+    .address,
+    .overview {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
     }
 
+    /* ẨN TAB CHƯA ĐƯỢC CHỌN */
+    .change,
+    .address,
+    .overview {
+        display: none;
+    }
+
+    /* TIÊU ĐỀ */
     .info-form h2,
     .address h2,
     .overview h2 {
-        font-size: 18px;
+        font-size: 27px;
+        line-height: 1.4;
+        margin: 0 0 15px;
+        text-align: center;
     }
 
     .info-form .des,
     .address .des,
     .overview .des {
-        font-size: 10px;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 0 25px;
+    }
+
+    /* CÁC Ô NHẬP */
+    .input-form {
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 21px;
+        box-sizing: border-box;
     }
 
     .input-form label {
-        font-size: 11px;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .input-wrapper,
+    .input-wrap {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     .input-wrapper input,
-    .input-wrap input,
+    .input-wrap input {
+        width: 100%;
+        height: 50px;
+        padding: 12px 16px;
+        font-size: 15px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .input-wrap input {
+        padding-right: 46px;
+    }
+
+    .toggle-password {
+        right: 17px;
+        font-size: 16px;
+    }
+
+    /* NÚT LƯU */
+    .btn-save {
+        min-height: 47px;
+        padding: 12px 25px;
+        font-size: 15px;
+        gap: 9px;
+        border-radius: 24px;
+    }
+
+    /* ========================================
+       ĐỊA CHỈ CÁ NHÂN
+    ======================================== */
+
+    main.container>section.info-form>.address {
+        display: none;
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        transform: none;
+        box-sizing: border-box;
+    }
+
+    main.container>section.info-form>.address>h2:first-child {
+        margin-top: 0;
+        padding-top: 0;
+    }
+
+    /* NÚT THÊM ĐỊA CHỈ */
+    #btnAddAddress {
+        margin-bottom: 17px;
+    }
+
+    /* FORM THÊM VÀ CHỈNH SỬA ĐỊA CHỈ */
+    .address-form,
+    #editAddressForm {
+        width: 100%;
+        min-width: 0;
+        margin-top: 21px;
+        padding: 25px 22px;
+        border-radius: 17px;
+        box-sizing: border-box;
+    }
+
+    .address-form .input-form {
+        margin-bottom: 20px;
+    }
+
     .address-form input,
     #editAddressForm input,
     .address-form select,
     #editAddressForm select {
-        height: 38px;
-        font-size: 11px;
-        padding: 7px 10px;
+        width: 100%;
+        height: 50px;
+        padding: 12px 16px;
+        font-size: 15px;
+        border-radius: 16px;
+        box-sizing: border-box;
     }
 
-    .btn-save {
-        min-height: 37px;
-        padding: 7px 12px;
-        font-size: 11px;
+    /* ĐỊA CHỈ MẶC ĐỊNH */
+    .address-default {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+        margin-bottom: 20px;
     }
 
-    .address-form,
-    #editAddressForm {
-        padding: 11px;
+    .address-default input {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
     }
 
+    .address-default label {
+        font-size: 14px;
+    }
+
+    /* NÚT HỦY VÀ LƯU ĐỊA CHỈ */
+    .address-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .address-buttons button {
+        min-height: 44px;
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+
+    /* DANH SÁCH ĐỊA CHỈ */
     #addressList {
-        height: 330px;
-        max-height: 330px;
+        width: 100%;
+        min-width: 0;
+        height: 450px;
+        max-height: 450px;
+        margin-top: 22px;
+        padding: 12px 10px 9px 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-sizing: border-box;
     }
 
+    #addressList::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #addressList::-webkit-scrollbar-thumb {
+        border: 1px solid #e8f8e8;
+    }
+
+    /* TỪNG THẺ ĐỊA CHỈ */
     .address-item {
-        padding: 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 19px 18px;
+        margin-bottom: 17px;
+        border-radius: 17px;
+        box-sizing: border-box;
     }
 
     .address-name {
-        font-size: 14px;
+        font-size: 18px;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .address-name i {
+        font-size: 18px;
     }
 
     .address-phone,
     .address-detail,
     .address-location {
-        font-size: 10px;
-        margin-left: 18px;
+        font-size: 14px;
+        margin: 0 0 11px 25px;
+        gap: 10px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .address-content i {
+        font-size: 16px;
+    }
+
+    .address-content span i {
+        font-size: 15px;
+        padding-bottom: 4px;
     }
 
     .address-default-label {
-        margin-left: 18px;
-        font-size: 9px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        font-size: 13px;
+        margin: 8px 0 6px 25px;
+    }
+
+    /* NÚT SỬA VÀ XÓA ĐỊA CHỈ */
+    .address-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+        margin-top: 15px;
+        padding-top: 14px;
+    }
+
+    .btn-edit-address,
+    .btn-delete-address {
+        min-height: 42px;
+        padding: 10px 16px;
+        font-size: 13px;
+        border-radius: 21px;
+    }
+
+    .btn-edit-address i,
+    .btn-delete-address i {
+        margin-right: 6px;
+    }
+
+    /* CHƯA CÓ ĐỊA CHỈ */
+    .no-address {
+        font-size: 15px;
+        padding: 30px 18px;
+        border-radius: 17px;
+    }
+
+    /* ========================================
+       TỔNG QUAN MUA HÀNG
+    ======================================== */
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        width: 100%;
+        min-width: 0;
     }
 
     .overview-card {
-        min-height: 88px;
-        padding: 11px;
-        gap: 9px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 125px;
+        padding: 20px 18px;
+        gap: 16px;
+        border-radius: 17px;
+        box-sizing: border-box;
     }
 
     .overview-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
+        width: 53px;
+        height: 53px;
+        min-width: 53px;
+        border-radius: 15px;
+        font-size: 23px;
+    }
+
+    .overview-content {
+        min-width: 0;
     }
 
     .overview-content h3 {
-        font-size: 12px;
+        font-size: 15px;
+        margin-bottom: 9px;
     }
 
     .overview-content strong {
-        font-size: 15px;
+        font-size: 20px;
+        overflow-wrap: anywhere;
     }
 }

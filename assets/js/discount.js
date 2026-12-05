@@ -5,7 +5,7 @@ async function loadKhuyenMai() {
 
     const box = document.getElementById('promotionProducts');
     if (!box) return;
-    
+
     box.innerHTML = '';
 
     products.forEach(product => {
@@ -36,11 +36,10 @@ async function loadKhuyenMai() {
                                     alt="${product.product_name}"
                                 >
 
-                                ${
-                                    Number(product.stock_quantity) <= 0
-                                        ? `<div class="out-of-stock-tag">HẾT HÀNG</div>`
-                                        : ''
-                                }
+                                ${Number(product.stock_quantity) <= 0
+                    ? `<div class="out-of-stock-tag">HẾT HÀNG</div>`
+                    : ''
+                }
 
                                 <span class="sale-tag">
                                     -${product.discount_percent}%
@@ -76,11 +75,10 @@ async function loadKhuyenMai() {
                                 </div>
 
                                 <div class="stock-quantity">
-                                    ${
-                                        Number(product.stock_quantity) > 0
-                                            ? `Còn ${product.stock_quantity} sản phẩm`
-                                            : ""
-                                    }
+                                    ${Number(product.stock_quantity) > 0
+                    ? `Còn ${product.stock_quantity} sản phẩm`
+                    : ""
+                }
                                 </div>
 
                             </div>

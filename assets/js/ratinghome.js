@@ -5,7 +5,7 @@
 function loadProductRatings() {
 
     const products =
-        document.querySelectorAll(".product-item, .product-item2");
+        document.querySelectorAll(".product-item, .product-item2, .product-item3");
 
     fetch("/getproducts")
         .then(function (res) {
@@ -39,91 +39,91 @@ function loadProductRatings() {
 
                 if (productInfo) {
 
-                let ratingStock = 
-                    product.querySelector(".rating-stock");
+                    let ratingStock =
+                        product.querySelector(".rating-stock");
 
-                if (!ratingStock) {
+                    if (!ratingStock) {
 
-                    ratingStock = 
-                        document.createElement("div");
-
-                    ratingStock.className = 
-                        "rating-stock";
-
-                    rating.parentNode.insertBefore(
-                        ratingStock,
-                        rating
-                    );
-
-                    ratingStock.appendChild(
-                        rating
-                    );
-
-                }
-
-                let stockElement = 
-                    product.querySelector(".stock-quantity");
-
-                if (!stockElement) {
-
-                    stockElement = 
-                        document.createElement("div");
-
-                    stockElement.className = 
-                        "stock-quantity";
-
-                    ratingStock.appendChild(
-                        stockElement
-                    );
-
-                }
-
-                if (Number(productInfo.stock_quantity) > 0) {
-
-                    stockElement.textContent =
-                        "Còn " +
-                        productInfo.stock_quantity +
-                        " sản phẩm";
-
-                } else {
-
-                    stockElement.textContent =
-                        "";
-
-                }
-
-
-                // ========================================
-                // TAG HẾT HÀNG
-                // ========================================
-
-                if (Number(productInfo.stock_quantity) === 0) {
-
-                    let outOfStockTag =
-                        product.querySelector(".out-of-stock-tag");
-
-                    if (!outOfStockTag) {
-
-                        outOfStockTag =
+                        ratingStock =
                             document.createElement("div");
 
-                        outOfStockTag.className =
-                            "out-of-stock-tag";
+                        ratingStock.className =
+                            "rating-stock";
 
-                        outOfStockTag.textContent =
-                            "HẾT HÀNG";
+                        rating.parentNode.insertBefore(
+                            ratingStock,
+                            rating
+                        );
 
-                        const productImage = product.querySelector(".product-image");
+                        ratingStock.appendChild(
+                            rating
+                        );
 
-                        if (productImage) {
-                            productImage.appendChild(outOfStockTag);
+                    }
+
+                    let stockElement =
+                        product.querySelector(".stock-quantity");
+
+                    if (!stockElement) {
+
+                        stockElement =
+                            document.createElement("div");
+
+                        stockElement.className =
+                            "stock-quantity";
+
+                        ratingStock.appendChild(
+                            stockElement
+                        );
+
+                    }
+
+                    if (Number(productInfo.stock_quantity) > 0) {
+
+                        stockElement.textContent =
+                            "Còn " +
+                            productInfo.stock_quantity +
+                            " sản phẩm";
+
+                    } else {
+
+                        stockElement.textContent =
+                            "";
+
+                    }
+
+
+                    // ========================================
+                    // TAG HẾT HÀNG
+                    // ========================================
+
+                    if (Number(productInfo.stock_quantity) === 0) {
+
+                        let outOfStockTag =
+                            product.querySelector(".out-of-stock-tag");
+
+                        if (!outOfStockTag) {
+
+                            outOfStockTag =
+                                document.createElement("div");
+
+                            outOfStockTag.className =
+                                "out-of-stock-tag";
+
+                            outOfStockTag.textContent =
+                                "HẾT HÀNG";
+
+                            const productImage = product.querySelector(".product-image");
+
+                            if (productImage) {
+                                productImage.appendChild(outOfStockTag);
+                            }
+
                         }
 
                     }
 
                 }
-
-            }
 
 
                 // ========================================
