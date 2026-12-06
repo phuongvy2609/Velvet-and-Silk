@@ -129,8 +129,8 @@ function displayReviews(reviews) {
 
                 <td>
                     ${"⭐".repeat(
-                        Number(review.rating) || 0
-                    )}
+            Number(review.rating) || 0
+        )}
                 </td>
 
                 <td>
@@ -138,13 +138,12 @@ function displayReviews(reviews) {
                 </td>
 
                 <td>
-                    ${
-                        review.created_at
-                            ? review.created_at
-                                .replace("T", " ")
-                                .slice(0, 16)
-                            : ""
-                    }
+                    ${review.created_at
+                ? review.created_at
+                    .replace("T", " ")
+                    .slice(0, 16)
+                : ""
+            }
                 </td>
 
                 <td>
@@ -153,17 +152,15 @@ function displayReviews(reviews) {
 
                 <td>
 
-                    <p class="reply-btn ${
-                        review.shop_reply
-                            ? "replied"
-                            : "not-replied"
-                    }">
+                    <p class="reply-btn ${review.shop_reply
+                ? "replied"
+                : "not-replied"
+            }">
 
-                        ${
-                            review.shop_reply
-                                ? "Đã phản hồi"
-                                : "Chưa phản hồi"
-                        }
+                        ${review.shop_reply
+                ? "Đã phản hồi"
+                : "Chưa phản hồi"
+            }
 
                     </p>
 
@@ -171,13 +168,12 @@ function displayReviews(reviews) {
 
                 <td>
 
-                    ${
-                        review.reply_at
-                            ? review.reply_at
-                                .replace("T", " ")
-                                .slice(0, 16)
-                            : "Chưa phản hồi"
-                    }
+                    ${review.reply_at
+                ? review.reply_at
+                    .replace("T", " ")
+                    .slice(0, 16)
+                : "Chưa phản hồi"
+            }
 
                 </td>
 
@@ -548,9 +544,14 @@ document.getElementById(
                                     review.shop_reply =
                                         shop_reply;
 
+                                    const now = new Date();
+
+                                    const vietnamTime = new Date(
+                                        now.getTime() + 7 * 60 * 60 * 1000
+                                    );
+
                                     review.reply_at =
-                                        new Date()
-                                            .toISOString();
+                                        vietnamTime.toISOString().replace("T", " ").slice(0, 19);
 
                                 }
 

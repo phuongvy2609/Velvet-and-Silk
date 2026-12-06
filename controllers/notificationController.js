@@ -17,7 +17,7 @@ const createReviewNotification = async (review) => {
                 is_read,
                 created_at
             )
-            VALUES (?, ?, ?, ?, ?, NOW())`,
+            VALUES (?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR))`,
             [
                 "review",
                 `Có Đánh Giá ${review.product_name || "Sản phẩm"} Mới`,
@@ -206,7 +206,7 @@ const createOrderNotification = async (order) => {
                 created_at,
                 user_id
             )
-            VALUES (?, ?, ?, ?, ?, NOW(), ?)`,
+            VALUES (?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR), ?)`,
             [
                 "order",
                 "Có đơn hàng mới",

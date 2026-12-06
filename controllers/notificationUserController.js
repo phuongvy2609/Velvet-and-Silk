@@ -145,7 +145,7 @@ const createUserOrderNotification = async (
                 created_at,
                 user_id
             )
-            VALUES (?, ?, ?, ?, ?, NOW(), ?)`,
+            VALUES (?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR), ?)`,
             [
                 notificationType,
                 notificationTitle,
@@ -182,7 +182,7 @@ const createUserContactNotification = async (
                 created_at,
                 user_id
             )
-            VALUES (?, ?, ?, NULL, 0, NOW(), ?)`,
+            VALUES (?, ?, ?, NULL, 0, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR), ?)`,
             [
                 "contact",
                 "Shop đã phản hồi liên hệ cho bạn",
@@ -217,7 +217,7 @@ const createUserReviewNotification = async (
                 created_at,
                 user_id
             )
-            VALUES (?, ?, ?, NULL, 0, NOW(), ?)`,
+            VALUES (?, ?, ?, NULL, 0, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR), ?)`,
             [
                 "review",
                 "Phản hồi đánh giá",

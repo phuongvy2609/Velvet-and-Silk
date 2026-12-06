@@ -187,7 +187,7 @@ const getAdminMessages = async (req, res) => {
             SELECT *
             FROM Messages
             WHERE user_id = ?
-            ORDER BY created_at ASC
+            ORDER BY id ASC
         `, [user_id]);
 
 

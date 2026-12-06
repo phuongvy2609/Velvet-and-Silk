@@ -518,6 +518,10 @@ function loadMessages(forceScroll) {
 
             }
 
+            messages.sort(function (a, b) {
+                return Number(a.id) - Number(b.id);
+            });
+
 
             // =================================
             // TIN SHOP
@@ -540,7 +544,7 @@ function loadMessages(forceScroll) {
 
                 const lastShopMessage =
                     shopMessages[
-                        shopMessages.length - 1
+                    shopMessages.length - 1
                     ];
 
 
@@ -577,33 +581,21 @@ function loadMessages(forceScroll) {
             messages.forEach(
                 function (message) {
 
-                    const date =
-                        new Date(
-                            message.created_at
-                        );
+                    // =================================
+                    // LẤY NGÀY THÁNG
+                    // =================================
 
+                    const date =
+                        new Date(message.created_at);
 
                     const day =
-                        String(
-                            date.getUTCDate()
-                        ).padStart(
-                            2,
-                            "0"
-                        );
-
+                        String(date.getDate()).padStart(2, "0");
 
                     const month =
-                        String(
-                            date.getUTCMonth() + 1
-                        ).padStart(
-                            2,
-                            "0"
-                        );
-
+                        String(date.getMonth() + 1).padStart(2, "0");
 
                     const year =
-                        date.getUTCFullYear();
-
+                        date.getFullYear();
 
                     const currentDate =
                         `${day}/${month}/${year}`;
@@ -836,22 +828,15 @@ function loadMessages(forceScroll) {
                     // THỜI GIAN
                     // =================================
 
-                    const hour =
-                        String(
-                            date.getUTCHours()
-                        ).padStart(
-                            2,
-                            "0"
-                        );
+                    // =================================
+                    // LẤY GIỜ PHÚT
+                    // =================================
 
+                    const hour =
+                        String(date.getHours()).padStart(2, "0");
 
                     const minute =
-                        String(
-                            date.getUTCMinutes()
-                        ).padStart(
-                            2,
-                            "0"
-                        );
+                        String(date.getMinutes()).padStart(2, "0");
 
 
                     const timeDiv =

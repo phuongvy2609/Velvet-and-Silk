@@ -424,39 +424,27 @@ function loadMessages() {
                     // LẤY NGÀY CỦA TIN NHẮN
                     // =================================
 
+                    // =================================
+                    // LẤY NGÀY THÁNG THEO GIỜ VIỆT NAM
+                    // =================================
+
                     const dateText =
-                        String(
-                            message.created_at
-                        );
+                        String(message.created_at);
 
+                    const date =
+                        new Date(dateText);
 
-                    const datePart =
-                        dateText.substring(
-                            0,
-                            10
-                        );
-
-
-                    const dateParts =
-                        datePart.split("-");
-
-
-                    const year =
-                        dateParts[0];
-
-                    const month =
-                        dateParts[1];
-
-                    const day =
-                        dateParts[2];
-
+                    if (isNaN(date.getTime())) {
+                        return;
+                    }
 
                     const currentDate =
-                        day +
-                        "/" +
-                        month +
-                        "/" +
-                        year;
+                        new Intl.DateTimeFormat("vi-VN", {
+                            timeZone: "Asia/Ho_Chi_Minh",
+                            day: "2-digit",
+                            month: "2-digit",
+                            year: "numeric"
+                        }).format(date);
 
 
                     // =================================
@@ -701,29 +689,17 @@ function loadMessages() {
                     );
 
 
-                    const timePart =
-                        dateText.substring(
-                            11,
-                            19
-                        );
-
-
-                    const timeParts =
-                        timePart.split(":");
-
-
-                    const hour =
-                        timeParts[0];
-
-                    const minute =
-                        timeParts[1];
-
+                    // =================================
+                    // LẤY GIỜ PHÚT THEO GIỜ VIỆT NAM
+                    // =================================
 
                     time.innerText =
-                        hour +
-                        ":" +
-                        minute;
-
+                        new Intl.DateTimeFormat("vi-VN", {
+                            timeZone: "Asia/Ho_Chi_Minh",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            hour12: false
+                        }).format(date);
 
                     content.appendChild(
                         time

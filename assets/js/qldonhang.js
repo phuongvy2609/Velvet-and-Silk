@@ -1,6 +1,73 @@
 
 let allOrders = [];
 
+// ===============================
+// ĐỊNH DẠNG THỜI GIAN VIỆT NAM
+// ===============================
+
+// ===============================
+// ĐỊNH DẠNG THỜI GIAN VIỆT NAM
+// ===============================
+
+
+function formatDateTime(time) {
+
+    if (!time) {
+        return "";
+    }
+
+    const value = String(time);
+
+    let date;
+
+    // API trả về UTC có chữ Z
+    if (value.endsWith("Z")) {
+
+        date = new Date(value);
+
+    }
+
+    // API trả về thời gian có múi giờ
+    else if (/[+-]\d{2}:\d{2}$/.test(value)) {
+
+        date = new Date(value);
+
+    }
+
+    // API trả về DATETIME của MySQL/TiDB
+    else {
+
+        const parts = value
+            .replace("T", " ")
+            .slice(0, 19)
+            .split(/[- :]/);
+
+        date = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2]),
+            Number(parts[3]),
+            Number(parts[4]),
+            Number(parts[5])
+        );
+
+    }
+
+    if (isNaN(date.getTime())) {
+        return "";
+    }
+
+    return date.toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+
+}
 
 // ===============================
 // HIỂN THỊ THÔNG BÁO
@@ -151,32 +218,17 @@ function displayOrders(orders) {
                     </td>
 
                     <td>
-                        ${
-                            Number(
-                                order.total || 0
-                            ).toLocaleString(
-                                "vi-VN"
-                            )
-                        }đ
+                        ${Number(
+                order.total || 0
+            ).toLocaleString(
+                "vi-VN"
+            )
+                }đ
                     </td>
 
                     <td>
 
-                        ${
-                            order.order_date
-                                ? String(
-                                    order.order_date
-                                )
-                                    .replace(
-                                        "T",
-                                        " "
-                                    )
-                                    .slice(
-                                        0,
-                                        16
-                                    )
-                                : ""
-                        }
+                        ${formatDateTime(order.order_date)}
 
                     </td>
 
@@ -190,60 +242,55 @@ function displayOrders(orders) {
 
                             <option
                                 value="Chờ xử lý"
-                                ${
-                                    order.status ===
-                                    "Chờ xử lý"
-                                        ? "selected"
-                                        : ""
-                                }
+                                ${order.status ===
+                    "Chờ xử lý"
+                    ? "selected"
+                    : ""
+                }
                             >
                                 Chờ xử lý
                             </option>
 
                             <option
                                 value="Đang xử lý"
-                                ${
-                                    order.status ===
-                                    "Đang xử lý"
-                                        ? "selected"
-                                        : ""
-                                }
+                                ${order.status ===
+                    "Đang xử lý"
+                    ? "selected"
+                    : ""
+                }
                             >
                                 Đang xử lý
                             </option>
 
                             <option
                                 value="Đang giao"
-                                ${
-                                    order.status ===
-                                    "Đang giao"
-                                        ? "selected"
-                                        : ""
-                                }
+                                ${order.status ===
+                    "Đang giao"
+                    ? "selected"
+                    : ""
+                }
                             >
                                 Đang giao
                             </option>
 
                             <option
                                 value="Hoàn thành"
-                                ${
-                                    order.status ===
-                                    "Hoàn thành"
-                                        ? "selected"
-                                        : ""
-                                }
+                                ${order.status ===
+                    "Hoàn thành"
+                    ? "selected"
+                    : ""
+                }
                             >
                                 Hoàn thành
                             </option>
 
                             <option
                                 value="Đã hủy"
-                                ${
-                                    order.status ===
-                                    "Đã hủy"
-                                        ? "selected"
-                                        : ""
-                                }
+                                ${order.status ===
+                    "Đã hủy"
+                    ? "selected"
+                    : ""
+                }
                             >
                                 Đã hủy
                             </option>
@@ -854,19 +901,7 @@ document.addEventListener(
                     document.querySelector(
                         "#detailDate"
                     ).textContent =
-                        order.created_at
-                            ? String(
-                                order.created_at
-                            )
-                                .replace(
-                                    "T",
-                                    " "
-                                )
-                                .slice(
-                                    0,
-                                    16
-                                )
-                            : "";
+                        formatDateTime(order.created_at);
 
 
                     document.querySelector(
@@ -990,9 +1025,8 @@ document.addEventListener(
                                             Số lượng: ${product.quantity || 0}
                                         </p>
 
-                                        ${
-                                            product.price_old
-                                                ? `
+                                        ${product.price_old
+                                    ? `
 
                                                     <p class="detail-product-old-price">
 
@@ -1002,33 +1036,31 @@ document.addEventListener(
 
                                                         <span class="old-price-value">
 
-                                                            ${
-                                                                Number(
-                                                                    product.price_old
-                                                                ).toLocaleString(
-                                                                    "vi-VN"
-                                                                )
-                                                            }đ
+                                                            ${Number(
+                                        product.price_old
+                                    ).toLocaleString(
+                                        "vi-VN"
+                                    )
+                                    }đ
 
                                                         </span>
 
                                                     </p>
 
                                                 `
-                                                : ""
-                                        }
+                                    : ""
+                                }
 
                                     </div>
 
                                     <div class="detail-product-price">
 
-                                        ${
-                                            Number(
-                                                product.price || 0
-                                            ).toLocaleString(
-                                                "vi-VN"
-                                            )
-                                        }đ
+                                        ${Number(
+                                    product.price || 0
+                                ).toLocaleString(
+                                    "vi-VN"
+                                )
+                                }đ
 
                                     </div>
 
@@ -1258,7 +1290,7 @@ document.addEventListener(
                                     return String(
                                         order.order_id
                                     ) !==
-                                    String(id);
+                                        String(id);
 
                                 }
                             );

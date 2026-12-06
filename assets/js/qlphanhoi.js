@@ -1,50 +1,64 @@
 let allContacts = [];
 
+
+function formatDateTime(time) {
+    if (!time) return "";
+
+    const match = String(time).match(
+        /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/
+    );
+
+    if (!match) return "";
+
+    return `${match[3]}/${match[2]}/${match[1]} ${match[4]}:${match[5]}:${match[6]}`;
+}
+
+
 function show(message) {
 
 
-const notice =
-    document.querySelector(".notice");
+    const notice =
+        document.querySelector(".notice");
 
-if (!notice) {
-    return;
-}
+    if (!notice) {
+        return;
+    }
 
-notice.textContent =
-    message;
+    notice.textContent =
+        message;
 
-notice.style.display =
-    "block";
+    notice.style.display =
+        "block";
 
-clearTimeout(
-    window.noticeTimer
-);
+    clearTimeout(
+        window.noticeTimer
+    );
 
-window.noticeTimer =
-    setTimeout(function () {
+    window.noticeTimer =
+        setTimeout(function () {
 
-        notice.style.display =
-            "none";
+            notice.style.display =
+                "none";
 
-    }, 3000);
+        }, 3000);
 
 }
 
 function displayContacts(contacts) {
 
 
-const contactList =
-    document.querySelector(".contact-list");
+    const contactList =
+        document.querySelector(".contact-list");
 
-if (!contactList) {
-    return;
-}
+    if (!contactList) {
+        return;
+    }
 
-contactList.innerHTML = "";
+    contactList.innerHTML = "";
 
-if (contacts.length === 0) {
+    if (contacts.length === 0) {
 
-    contactList.innerHTML = `
+        contactList.innerHTML = `
         <tr>
             <td colspan="7">
                 Không tìm thấy phản hồi nào
@@ -52,41 +66,35 @@ if (contacts.length === 0) {
         </tr>
     `;
 
-    return;
-}
-
-
-contacts.forEach(function (contact) {
-
-    const tr =
-        document.createElement("tr");
-
-    let statusClass = "";
-
-    if (contact.status === "Đã đọc") {
-
-        statusClass =
-            "status-read";
-
-    } else {
-
-        statusClass =
-            "status-unread";
+        return;
     }
 
 
-    let date = "";
+    contacts.forEach(function (contact) {
 
-    if (contact.created_at) {
+        const tr =
+            document.createElement("tr");
 
-        date =
-            String(contact.created_at)
-                .replace("T", " ")
-                .slice(0, 16);
-    }
+        let statusClass = "";
+
+        if (contact.status === "Đã đọc") {
+
+            statusClass =
+                "status-read";
+
+        } else {
+
+            statusClass =
+                "status-unread";
+        }
 
 
-    tr.innerHTML = `
+
+
+        let date = formatDateTime(contact.created_at);
+
+
+        tr.innerHTML = `
         <td>
             ${contact.id}
         </td>
@@ -132,12 +140,12 @@ contacts.forEach(function (contact) {
     `;
 
 
-    contactList.appendChild(tr);
+        contactList.appendChild(tr);
 
-});
+    });
 
 
-addContactEvents();
+    addContactEvents();
 
 
 }
@@ -145,135 +153,135 @@ addContactEvents();
 function addContactEvents() {
 
 
-const emailButtons =
-    document.querySelectorAll(".email-click");
+    const emailButtons =
+        document.querySelectorAll(".email-click");
 
 
-emailButtons.forEach(function (emailButton) {
+    emailButtons.forEach(function (emailButton) {
 
-    emailButton.addEventListener(
-        "click",
-        function () {
+        emailButton.addEventListener(
+            "click",
+            function () {
 
-            const id =
-                this.dataset.id;
+                const id =
+                    this.dataset.id;
 
-            const emailAddress =
-                this.dataset.email;
+                const emailAddress =
+                    this.dataset.email;
 
 
-            // ========================================
-            // ĐỔI TRẠNG THÁI THÀNH ĐÃ ĐỌC
-            // ========================================
+                // ========================================
+                // ĐỔI TRẠNG THÁI THÀNH ĐÃ ĐỌC
+                // ========================================
 
-            fetch(
-                "/readContact",
-                {
-                    method: "PUT",
+                fetch(
+                    "/readContact",
+                    {
+                        method: "PUT",
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
 
-                    body: JSON.stringify({
-                        id: id
-                    })
-                }
-            )
-                .then(
-                    function (response) {
+                        body: JSON.stringify({
+                            id: id
+                        })
+                    }
+                )
+                    .then(
+                        function (response) {
 
-                        if (!response.ok) {
+                            if (!response.ok) {
+
+                                show(
+                                    "Không thể cập nhật trạng thái phản hồi!"
+                                );
+
+                                return null;
+                            }
+
+                            return response.text();
+
+                        },
+                        function () {
 
                             show(
-                                "Không thể cập nhật trạng thái phản hồi!"
+                                "Không thể kết nối đến máy chủ!"
                             );
 
                             return null;
+
                         }
+                    )
+                    .then(
+                        function (result) {
 
-                        return response.text();
-
-                    },
-                    function () {
-
-                        show(
-                            "Không thể kết nối đến máy chủ!"
-                        );
-
-                        return null;
-
-                    }
-                )
-                .then(
-                    function (result) {
-
-                        if (result === null) {
-                            return;
-                        }
+                            if (result === null) {
+                                return;
+                            }
 
 
-                        const contact =
-                            allContacts.find(
-                                function (item) {
+                            const contact =
+                                allContacts.find(
+                                    function (item) {
 
-                                    return String(item.id) ===
-                                        String(id);
+                                        return String(item.id) ===
+                                            String(id);
 
-                                }
-                            );
-
-
-                        if (contact) {
-
-                            contact.status =
-                                "Đã đọc";
-                        }
+                                    }
+                                );
 
 
-                        const searchInput =
-                            document.querySelector(
-                                "#searchInput"
-                            );
+                            if (contact) {
 
-                        const filterSelect =
-                            document.querySelector(
-                                "#filterSelect"
-                            );
+                                contact.status =
+                                    "Đã đọc";
+                            }
 
 
-                        if (
-                            searchInput &&
-                            filterSelect &&
-                            (
-                                searchInput.value.trim() !== "" ||
-                                filterSelect.value !== "all"
-                            )
-                        ) {
+                            const searchInput =
+                                document.querySelector(
+                                    "#searchInput"
+                                );
 
-                            filterContacts();
-
-                        } else {
-
-                            displayContacts(
-                                allContacts
-                            );
-                        }
+                            const filterSelect =
+                                document.querySelector(
+                                    "#filterSelect"
+                                );
 
 
-                        // ========================================
-                        // MỞ GMAIL SOẠN THƯ
-                        // ========================================
+                            if (
+                                searchInput &&
+                                filterSelect &&
+                                (
+                                    searchInput.value.trim() !== "" ||
+                                    filterSelect.value !== "all"
+                                )
+                            ) {
 
-                        const subject =
-                            "Phản hồi từ Velvet & Silk";
+                                filterContacts();
+
+                            } else {
+
+                                displayContacts(
+                                    allContacts
+                                );
+                            }
 
 
-                        const body =
+                            // ========================================
+                            // MỞ GMAIL SOẠN THƯ
+                            // ========================================
+
+                            const subject =
+                                "Phản hồi từ Velvet & Silk";
 
 
-                           `╭───────────────୨୧───────────────╮
+                            const body =
+
+
+                                `╭───────────────୨୧───────────────╮
                                  🌸  𝓥𝓮𝓵𝓿𝓮𝓽 & 𝓢𝓲𝓵𝓴  🌸
                             ╰───────────────୨୧───────────────╯
 
@@ -298,167 +306,167 @@ emailButtons.forEach(function (emailButton) {
                             💫 Chúc Quý khách một ngày thật xinh đẹp! 💫`;
 
 
-                         const gmailUrl =
-                            "https://mail.google.com/mail/u/velvetandsilk26@gmail.com/?view=cm&fs=1" +
-                            "&to=" +
-                            encodeURIComponent(emailAddress) +
-                            "&su=" +
-                            encodeURIComponent(subject) +
-                            "&body=" +
-                            encodeURIComponent(body);
+                            const gmailUrl =
+                                "https://mail.google.com/mail/u/velvetandsilk26@gmail.com/?view=cm&fs=1" +
+                                "&to=" +
+                                encodeURIComponent(emailAddress) +
+                                "&su=" +
+                                encodeURIComponent(subject) +
+                                "&body=" +
+                                encodeURIComponent(body);
 
-                        fetch("/create-contact-reply-notification", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-                            body: JSON.stringify({
-                                email: emailAddress
+                            fetch("/create-contact-reply-notification", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    email: emailAddress
+                                })
                             })
-                        })
-                        .then(function () {
-                            window.open(gmailUrl, "_blank");
-                        });
+                                .then(function () {
+                                    window.open(gmailUrl, "_blank");
+                                });
 
-                    }
-                );
+                        }
+                    );
 
-        }
-    );
-
-});
-
-
-// ========================================
-// XÓA PHẢN HỒI
-// ========================================
-
-const deleteButtons =
-    document.querySelectorAll(".delete-btn");
-
-
-deleteButtons.forEach(function (button) {
-
-    button.addEventListener(
-        "click",
-        function () {
-
-            const id =
-                this.dataset.id;
-
-
-            const confirmDelete =
-                confirm(
-                    `Bạn có chắc muốn xóa phản hồi "${id}" này không?`
-                );
-
-
-            if (!confirmDelete) {
-                return;
             }
+        );
+
+    });
 
 
-            fetch(
-                "/deleteContact",
-                {
-                    method: "DELETE",
+    // ========================================
+    // XÓA PHẢN HỒI
+    // ========================================
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
+    const deleteButtons =
+        document.querySelectorAll(".delete-btn");
 
-                    body: JSON.stringify({
-                        id: id
-                    })
+
+    deleteButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const id =
+                    this.dataset.id;
+
+
+                const confirmDelete =
+                    confirm(
+                        `Bạn có chắc muốn xóa phản hồi "${id}" này không?`
+                    );
+
+
+                if (!confirmDelete) {
+                    return;
                 }
-            )
-                .then(
-                    function (response) {
 
-                        if (!response.ok) {
+
+                fetch(
+                    "/deleteContact",
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            id: id
+                        })
+                    }
+                )
+                    .then(
+                        function (response) {
+
+                            if (!response.ok) {
+
+                                show(
+                                    "Không thể xóa phản hồi!"
+                                );
+
+                                return null;
+                            }
+
+                            return response.text();
+
+                        },
+                        function () {
 
                             show(
-                                "Không thể xóa phản hồi!"
+                                "Không thể kết nối đến máy chủ!"
                             );
 
                             return null;
+
                         }
+                    )
+                    .then(
+                        function (result) {
 
-                        return response.text();
+                            if (result === null) {
+                                return;
+                            }
 
-                    },
-                    function () {
 
-                        show(
-                            "Không thể kết nối đến máy chủ!"
-                        );
+                            allContacts =
+                                allContacts.filter(
+                                    function (contact) {
 
-                        return null;
+                                        return String(
+                                            contact.id
+                                        ) !== String(id);
 
-                    }
-                )
-                .then(
-                    function (result) {
+                                    }
+                                );
 
-                        if (result === null) {
-                            return;
+
+                            const searchInput =
+                                document.querySelector(
+                                    "#searchInput"
+                                );
+
+                            const filterSelect =
+                                document.querySelector(
+                                    "#filterSelect"
+                                );
+
+
+                            if (
+                                searchInput &&
+                                filterSelect &&
+                                (
+                                    searchInput.value.trim() !== "" ||
+                                    filterSelect.value !== "all"
+                                )
+                            ) {
+
+                                filterContacts();
+
+                            } else {
+
+                                displayContacts(
+                                    allContacts
+                                );
+                            }
+
+
+                            show(
+                                `Đã xóa phản hồi "${id}" thành công!`
+                            );
+
                         }
+                    );
 
+            }
+        );
 
-                        allContacts =
-                            allContacts.filter(
-                                function (contact) {
-
-                                    return String(
-                                        contact.id
-                                    ) !== String(id);
-
-                                }
-                            );
-
-
-                        const searchInput =
-                            document.querySelector(
-                                "#searchInput"
-                            );
-
-                        const filterSelect =
-                            document.querySelector(
-                                "#filterSelect"
-                            );
-
-
-                        if (
-                            searchInput &&
-                            filterSelect &&
-                            (
-                                searchInput.value.trim() !== "" ||
-                                filterSelect.value !== "all"
-                            )
-                        ) {
-
-                            filterContacts();
-
-                        } else {
-
-                            displayContacts(
-                                allContacts
-                            );
-                        }
-
-
-                        show(
-                            `Đã xóa phản hồi "${id}" thành công!`
-                        );
-
-                    }
-                );
-
-        }
-    );
-
-});
+    });
 
 
 }
@@ -466,141 +474,134 @@ deleteButtons.forEach(function (button) {
 function filterContacts() {
 
 
-const searchInput =
-    document.querySelector("#searchInput");
+    const searchInput =
+        document.querySelector("#searchInput");
 
-const filterSelect =
-    document.querySelector("#filterSelect");
-
-
-let keyword = "";
-
-if (searchInput) {
-
-    keyword =
-        searchInput.value
-            .trim()
-            .toLowerCase();
-}
+    const filterSelect =
+        document.querySelector("#filterSelect");
 
 
-let status = "all";
+    let keyword = "";
 
-if (filterSelect) {
+    if (searchInput) {
 
-    status =
-        filterSelect.value
-            .toLowerCase();
-}
+        keyword =
+            searchInput.value
+                .trim()
+                .toLowerCase();
+    }
 
 
-const filteredContacts =
-    allContacts.filter(
-        function (contact) {
+    let status = "all";
 
-            const id =
-                String(
-                    contact.id || ""
+    if (filterSelect) {
+
+        status =
+            filterSelect.value
+                .toLowerCase();
+    }
+
+
+    const filteredContacts =
+        allContacts.filter(
+            function (contact) {
+
+                const id =
+                    String(
+                        contact.id || ""
+                    ).toLowerCase();
+
+
+                const name =
+                    String(
+                        contact.name || ""
+                    ).toLowerCase();
+
+
+                const email =
+                    String(
+                        contact.email || ""
+                    ).toLowerCase();
+
+
+                const mess =
+                    String(
+                        contact.mess || ""
+                    ).toLowerCase();
+
+
+                const contactStatus =
+                    String(
+                        contact.status ||
+                        "Chưa đọc"
+                    ).toLowerCase();
+
+
+                const date = formatDateTime(
+                    contact.created_at
                 ).toLowerCase();
 
+                const matchSearch =
 
-            const name =
-                String(
-                    contact.name || ""
-                ).toLowerCase();
+                    id.includes(keyword) ||
 
+                    name.includes(keyword) ||
 
-            const email =
-                String(
-                    contact.email || ""
-                ).toLowerCase();
+                    email.includes(keyword) ||
 
+                    mess.includes(keyword) ||
 
-            const mess =
-                String(
-                    contact.mess || ""
-                ).toLowerCase();
+                    contactStatus.includes(keyword) ||
+
+                    date.includes(keyword);
 
 
-            const contactStatus =
-                String(
-                    contact.status ||
-                    "Chưa đọc"
-                ).toLowerCase();
+                let matchStatus = true;
 
 
-            const date =
-                contact.created_at
-                    ? String(
-                        contact.created_at
-                    )
-                        .replace("T", " ")
-                        .slice(0, 16)
-                        .toLowerCase()
-                    : "";
+                if (status === "read") {
+
+                    matchStatus =
+                        contact.status ===
+                        "Đã đọc";
+                }
 
 
-            const matchSearch =
+                if (status === "unread") {
 
-                id.includes(keyword) ||
-
-                name.includes(keyword) ||
-
-                email.includes(keyword) ||
-
-                mess.includes(keyword) ||
-
-                contactStatus.includes(keyword) ||
-
-                date.includes(keyword);
+                    matchStatus =
+                        !contact.status ||
+                        contact.status ===
+                        "Chưa đọc";
+                }
 
 
-            let matchStatus = true;
+                return (
+                    matchSearch &&
+                    matchStatus
+                );
 
-
-            if (status === "read") {
-
-                matchStatus =
-                    contact.status ===
-                    "Đã đọc";
             }
+        );
 
 
-            if (status === "unread") {
-
-                matchStatus =
-                    !contact.status ||
-                    contact.status ===
-                    "Chưa đọc";
-            }
-
-
-            return (
-                matchSearch &&
-                matchStatus
-            );
-
-        }
+    displayContacts(
+        filteredContacts
     );
 
 
-displayContacts(
-    filteredContacts
-);
+    if (filteredContacts.length === 0) {
 
+        show(
+            "Không tìm thấy phản hồi phù hợp!"
+        );
 
-if (filteredContacts.length === 0) {
+    } else {
 
-    show(
-        "Không tìm thấy phản hồi phù hợp!"
-    );
-
-} else {
-
-    show(
-        `Tìm thấy ${filteredContacts.length} phản hồi phù hợp!`
-    );
-}
+        show(
+            `Tìm thấy ${filteredContacts.length} phản hồi phù hợp!`
+        );
+    }
 
 
 }
@@ -608,16 +609,16 @@ if (filteredContacts.length === 0) {
 function createSearchFilter() {
 
 
-const searchFilter =
-    document.querySelector("#searchFilter");
+    const searchFilter =
+        document.querySelector("#searchFilter");
 
 
-if (!searchFilter) {
-    return;
-}
+    if (!searchFilter) {
+        return;
+    }
 
 
-searchFilter.innerHTML = `
+    searchFilter.innerHTML = `
 
     <div class="search-filter">
 
@@ -685,119 +686,69 @@ searchFilter.innerHTML = `
 `;
 
 
-const searchInput =
-    document.querySelector("#searchInput");
+    const searchInput =
+        document.querySelector("#searchInput");
 
-const filterSelect =
-    document.querySelector("#filterSelect");
+    const filterSelect =
+        document.querySelector("#filterSelect");
 
-const searchFilterBtn =
-    document.querySelector("#searchFilterBtn");
+    const searchFilterBtn =
+        document.querySelector("#searchFilterBtn");
 
-const searchFilterReset =
-    document.querySelector("#searchFilterReset");
-
-
-searchFilterBtn.addEventListener(
-    "click",
-    function () {
-
-        filterContacts();
-
-    }
-);
+    const searchFilterReset =
+        document.querySelector("#searchFilterReset");
 
 
-searchInput.addEventListener(
-    "keydown",
-    function (e) {
-
-        if (e.key === "Enter") {
+    searchFilterBtn.addEventListener(
+        "click",
+        function () {
 
             filterContacts();
 
         }
-
-    }
-);
+    );
 
 
-filterSelect.addEventListener(
-    "change",
-    function () {
+    searchInput.addEventListener(
+        "keydown",
+        function (e) {
 
-    }
-);
+            if (e.key === "Enter") {
 
+                filterContacts();
 
-searchFilterReset.addEventListener(
-    "click",
-    function () {
-
-        searchInput.value =
-            "";
-
-        filterSelect.value =
-            "all";
-
-
-        displayContacts(
-            allContacts
-        );
-
-
-        show(
-            "Đã đặt lại tìm kiếm và bộ lọc!"
-        );
-
-    }
-);
-
-
-}
-
-function getContacts() {
-
-fetch("/getContact")
-    .then(
-        function (response) {
-
-            if (!response.ok) {
-
-                show(
-                    "Không thể lấy danh sách phản hồi!"
-                );
-
-                return null;
             }
-
-            return response.json();
-
-        },
-        function () {
-
-            show(
-                "Không thể kết nối đến máy chủ!"
-            );
-
-            return null;
 
         }
-    )
-    .then(
-        function (data) {
-
-            if (!data) {
-                return;
-            }
+    );
 
 
-            allContacts =
-                data;
+    filterSelect.addEventListener(
+        "change",
+        function () {
+
+        }
+    );
+
+
+    searchFilterReset.addEventListener(
+        "click",
+        function () {
+
+            searchInput.value =
+                "";
+
+            filterSelect.value =
+                "all";
 
 
             displayContacts(
                 allContacts
+            );
+
+
+            show(
+                "Đã đặt lại tìm kiếm và bộ lọc!"
             );
 
         }
@@ -806,16 +757,66 @@ fetch("/getContact")
 
 }
 
-document.addEventListener(
-"DOMContentLoaded",
-function () {
+function getContacts() {
+
+    fetch("/getContact")
+        .then(
+            function (response) {
+
+                if (!response.ok) {
+
+                    show(
+                        "Không thể lấy danh sách phản hồi!"
+                    );
+
+                    return null;
+                }
+
+                return response.json();
+
+            },
+            function () {
+
+                show(
+                    "Không thể kết nối đến máy chủ!"
+                );
+
+                return null;
+
+            }
+        )
+        .then(
+            function (data) {
+
+                if (!data) {
+                    return;
+                }
 
 
-    createSearchFilter();
+                allContacts =
+                    data;
 
-    getContacts();
+
+                displayContacts(
+                    allContacts
+                );
+
+            }
+        );
+
 
 }
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        createSearchFilter();
+
+        getContacts();
+
+    }
 
 
 );

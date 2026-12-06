@@ -1,133 +1,133 @@
 function initNotifications() {
 
-const notificationIcon = 
-    document.querySelector(".notification-icon"); 
+    const notificationIcon =
+        document.querySelector(".notification-icon");
 
-const notificationDropdown = 
-    document.getElementById("notificationDropdown"); 
+    const notificationDropdown =
+        document.getElementById("notificationDropdown");
 
-const notificationList = 
-    document.getElementById("notificationList"); 
+    const notificationList =
+        document.getElementById("notificationList");
 
-const notificationCount = 
-    document.getElementById("notificationCount"); 
-
-
-if ( 
-    !notificationIcon || 
-    !notificationDropdown || 
-    !notificationList || 
-    !notificationCount 
-) { 
-
-    return false; 
-
-} 
+    const notificationCount =
+        document.getElementById("notificationCount");
 
 
-// ======================================== 
-// LẤY THÔNG BÁO 
-// ======================================== 
+    if (
+        !notificationIcon ||
+        !notificationDropdown ||
+        !notificationList ||
+        !notificationCount
+    ) {
 
-function loadNotifications() { 
+        return false;
 
-    fetch("/user-notifications") 
-
-        .then(function (res) { 
-
-            return res.json(); 
-
-        }) 
-
-        .then(function (notifications) { 
-
-            notificationList.innerHTML = ""; 
+    }
 
 
-            if ( 
-                !notifications || 
-                notifications.length === 0 
-            ) { 
+    // ======================================== 
+    // LẤY THÔNG BÁO 
+    // ======================================== 
 
-                notificationList.innerHTML = ` 
+    function loadNotifications() {
+
+        fetch("/user-notifications")
+
+            .then(function (res) {
+
+                return res.json();
+
+            })
+
+            .then(function (notifications) {
+
+                notificationList.innerHTML = "";
+
+
+                if (
+                    !notifications ||
+                    notifications.length === 0
+                ) {
+
+                    notificationList.innerHTML = ` 
                     <div class="notification-empty"> 
                         Không có thông báo 
                     </div> 
-                `; 
+                `;
 
-                notificationCount.style.display = 
-                    "none"; 
+                    notificationCount.style.display =
+                        "none";
 
-                return; 
+                    return;
 
-            } 
-
-
-            // ======================================== 
-            // ĐẾM CHƯA ĐỌC 
-            // ======================================== 
-
-            let unreadCount = 0; 
+                }
 
 
-            notifications.forEach( 
-                function (notification) { 
+                // ======================================== 
+                // ĐẾM CHƯA ĐỌC 
+                // ======================================== 
 
-                    if ( 
-                        notification.is_read === 0 || 
-                        notification.is_read === false 
-                    ) { 
-
-                        unreadCount++; 
-
-                    } 
-
-                } 
-            ); 
+                let unreadCount = 0;
 
 
-            if (unreadCount > 0) { 
+                notifications.forEach(
+                    function (notification) {
 
-                notificationCount.textContent = 
-                    unreadCount; 
+                        if (
+                            notification.is_read === 0 ||
+                            notification.is_read === false
+                        ) {
 
-                notificationCount.style.display = 
-                    "block"; 
+                            unreadCount++;
 
-            } else { 
+                        }
 
-                notificationCount.style.display = 
-                    "none"; 
-
-            } 
-
-
-            // ======================================== 
-            // HIỂN THỊ 
-            // ======================================== 
-
-            notifications.forEach( 
-                function (notification) { 
-
-                    const item = 
-                        document.createElement("div"); 
+                    }
+                );
 
 
-                    item.className = 
-                        "notification-item"; 
+                if (unreadCount > 0) {
+
+                    notificationCount.textContent =
+                        unreadCount;
+
+                    notificationCount.style.display =
+                        "block";
+
+                } else {
+
+                    notificationCount.style.display =
+                        "none";
+
+                }
 
 
-                    if ( 
-                        notification.is_read === 0 || 
-                        notification.is_read === false 
-                    ) { 
+                // ======================================== 
+                // HIỂN THỊ 
+                // ======================================== 
 
-                        item.classList.add("unread"); 
+                notifications.forEach(
+                    function (notification) {
 
-                    } 
+                        const item =
+                            document.createElement("div");
 
 
-                    item.innerHTML = ` 
+                        item.className =
+                            "notification-item";
+
+
+                        if (
+                            notification.is_read === 0 ||
+                            notification.is_read === false
+                        ) {
+
+                            item.classList.add("unread");
+
+                        }
+
+
+                        item.innerHTML = ` 
 
                         <div class="notification-title"> 
                             ${notification.notification_title || ""} 
@@ -138,216 +138,233 @@ function loadNotifications() {
                         </div> 
 
                         <div class="notification-time"> 
-                            ${formatTime( 
-                                notification.created_at 
-                            )} 
+                            ${formatTime(
+                            notification.created_at
+                        )} 
                         </div> 
 
-                    `; 
+                    `;
 
-                    const deleteButton = 
-                        document.createElement("button"); 
+                        const deleteButton =
+                            document.createElement("button");
 
-                    deleteButton.className = 
-                        "notification-delete"; 
+                        deleteButton.className =
+                            "notification-delete";
 
-                    deleteButton.innerHTML = 
-                        '<i class="fa-solid fa-trash"></i> Xóa'; 
+                        deleteButton.innerHTML =
+                            '<i class="fa-solid fa-trash"></i> Xóa';
 
-                    deleteButton.addEventListener( 
-                        "click", 
-                        function (event) { 
+                        deleteButton.addEventListener(
+                            "click",
+                            function (event) {
 
-                            event.stopPropagation(); 
+                                event.stopPropagation();
 
-                            fetch( 
-                                `/user-notifications/${notification.notification_id}`, 
-                                { 
-                                    method: "DELETE" 
-                                } 
-                            ) 
-                                .then(function (res) { 
+                                fetch(
+                                    `/user-notifications/${notification.notification_id}`,
+                                    {
+                                        method: "DELETE"
+                                    }
+                                )
+                                    .then(function (res) {
 
-                                    return res.json(); 
+                                        return res.json();
 
-                                }) 
-                                .then(function (data) { 
+                                    })
+                                    .then(function (data) {
 
-                                    if (data.success) { 
+                                        if (data.success) {
 
-                                        show(`Đã xóa thông báo`); 
+                                            show(`Đã xóa thông báo`);
 
-                                        item.remove(); 
+                                            item.remove();
 
-                                        loadNotifications(); 
+                                            loadNotifications();
 
-                                    } 
+                                        }
 
-                                }); 
+                                    });
 
-                        } 
-                    ); 
+                            }
+                        );
 
-                    item.appendChild(deleteButton); 
+                        item.appendChild(deleteButton);
 
-                    // ======================================== 
-                    // CLICK THÔNG BÁO 
-                    // ======================================== 
+                        // ======================================== 
+                        // CLICK THÔNG BÁO 
+                        // ======================================== 
 
-                    item.addEventListener( 
-                        "click", 
-                        function () { 
+                        item.addEventListener(
+                            "click",
+                            function () {
 
-                            fetch( 
-                                `/user-notifications/${notification.notification_id}/read`, 
-                                { 
-                                    method: "PUT" 
-                                } 
-                            ) 
+                                fetch(
+                                    `/user-notifications/${notification.notification_id}/read`,
+                                    {
+                                        method: "PUT"
+                                    }
+                                )
 
-                                .then(function () { 
+                                    .then(function () {
 
-                                    show(`Đã đánh dấu thông báo là đã đọc`); 
+                                        show(`Đã đánh dấu thông báo là đã đọc`);
 
-                                    notification.is_read = 
-                                        1; 
+                                        notification.is_read =
+                                            1;
 
 
-                                    if ( 
-                                        notification.notification_type === "order" && 
-                                        notification.order_id 
-                                    ) { 
+                                        if (
+                                            notification.notification_type === "order" &&
+                                            notification.order_id
+                                        ) {
 
-                                        window.location.href = 
-                                            `xemchitiet.html?order_id=${notification.order_id}`; 
+                                            window.location.href =
+                                                `xemchitiet.html?order_id=${notification.order_id}`;
 
-                                        return; 
+                                            return;
 
-                                    } 
+                                        }
 
 
-                                    loadNotifications(); 
+                                        loadNotifications();
 
-                                }); 
+                                    });
 
-                        } 
+                            }
 
-                    ); 
+                        );
 
 
-                    notificationList.appendChild(item); 
+                        notificationList.appendChild(item);
 
-                } 
-            ); 
+                    }
+                );
 
-        }); 
+            });
 
-} 
+    }
 
 
-// ======================================== 
-// FORMAT THỜI GIAN 
-// ======================================== 
+    // ======================================== 
+    // FORMAT THỜI GIAN 
+    // ======================================== 
 
-function formatTime(time) { 
 
-    const date = 
-        new Date(time); 
 
-    return date.toLocaleString( 
-        "vi-VN", 
-        { 
-            day: "2-digit", 
-            month: "2-digit", 
-            year: "numeric", 
-            hour: "2-digit", 
-            minute: "2-digit" 
-        } 
-    ); 
 
-} 
+    function formatTime(time) {
 
+        if (!time) {
+            return "";
+        }
 
-// ======================================== 
-// BẤM ICON CHUÔNG 
-// ======================================== 
+        const date = new Date(
+            time.replace(" ", "T")
+        );
 
-notificationIcon.addEventListener( 
-    "click", 
-    function (event) { 
+        if (isNaN(date.getTime())) {
+            return "";
+        }
 
-        event.preventDefault(); 
+        return date.toLocaleString(
+            "vi-VN",
+            {
+                timeZone: "Asia/Ho_Chi_Minh",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }
+        );
 
-        event.stopPropagation(); 
+    }
 
-        notificationDropdown.classList.toggle( 
-            "show" 
-        ); 
 
 
-        if ( 
-            notificationDropdown.classList.contains( 
-                "show" 
-            ) 
-        ) { 
 
-            loadNotifications(); 
 
-        } 
+    // ======================================== 
+    // BẤM ICON CHUÔNG 
+    // ======================================== 
 
-    } 
-); 
+    notificationIcon.addEventListener(
+        "click",
+        function (event) {
 
+            event.preventDefault();
 
-// ======================================== 
-// BẤM RA NGOÀI 
-// ======================================== 
+            event.stopPropagation();
 
-document.addEventListener( 
-    "click", 
-    function (event) { 
+            notificationDropdown.classList.toggle(
+                "show"
+            );
 
-        const notificationBox = 
-            document.querySelector(".notification-box"); 
 
+            if (
+                notificationDropdown.classList.contains(
+                    "show"
+                )
+            ) {
 
-        if ( 
-            notificationBox && 
-            !notificationBox.contains(event.target) 
-        ) { 
+                loadNotifications();
 
-            notificationDropdown.classList.remove( 
-                "show" 
-            ); 
+            }
 
-        } 
+        }
+    );
 
-    } 
-); 
 
+    // ======================================== 
+    // BẤM RA NGOÀI 
+    // ======================================== 
 
-// ======================================== 
-// TẢI BAN ĐẦU 
-// ======================================== 
+    document.addEventListener(
+        "click",
+        function (event) {
 
-loadNotifications(); 
+            const notificationBox =
+                document.querySelector(".notification-box");
 
 
-// ======================================== 
-// TỰ ĐỘNG CẬP NHẬT 
-// ======================================== 
+            if (
+                notificationBox &&
+                !notificationBox.contains(event.target)
+            ) {
 
-setInterval( 
-    function () { 
+                notificationDropdown.classList.remove(
+                    "show"
+                );
 
-        loadNotifications(); 
+            }
 
-    }, 
-    5000 
-); 
+        }
+    );
 
 
-return true; 
+    // ======================================== 
+    // TẢI BAN ĐẦU 
+    // ======================================== 
+
+    loadNotifications();
+
+
+    // ======================================== 
+    // TỰ ĐỘNG CẬP NHẬT 
+    // ======================================== 
+
+    setInterval(
+        function () {
+
+            loadNotifications();
+
+        },
+        5000
+    );
+
+
+    return true;
 
 
 }
@@ -357,26 +374,26 @@ return true;
 // ========================================
 
 document.addEventListener(
-"DOMContentLoaded",
-function () {
+    "DOMContentLoaded",
+    function () {
 
 
-    const notificationTimer = 
-        setInterval( 
-            function () { 
+        const notificationTimer =
+            setInterval(
+                function () {
 
-                if (initNotifications()) { 
+                    if (initNotifications()) {
 
-                    clearInterval( 
-                        notificationTimer 
-                    ); 
+                        clearInterval(
+                            notificationTimer
+                        );
 
-                } 
+                    }
 
-            }, 
-            100 
-        ); 
+                },
+                100
+            );
 
-} 
+    }
 
 );

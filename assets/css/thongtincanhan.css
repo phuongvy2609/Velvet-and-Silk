@@ -109,7 +109,10 @@ body {
     border: 1.5px solid #2ecc71;
     box-shadow: 0 5px 18px rgba(46, 204, 113, 0.08);
     position: sticky;
-    top: 120px;
+    top: auto;
+    margin-top: 0;
+    transform: none;
+    align-self: flex-start;
 }
 
 .avatar-circle {
@@ -176,6 +179,7 @@ section.info-form {
     box-shadow: 0 5px 18px rgba(46, 204, 113, 0.08);
     text-align: center;
     overflow: visible;
+    align-self: flex-start;
 }
 
 .profile,

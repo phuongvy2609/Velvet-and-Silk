@@ -28,6 +28,7 @@ const getAllReview = async (req, res) => {
 
 // THÊM ĐÁNH GIÁ USER
 const addReview = async (req, res) => {
+
     const {
         customer_name,
         product_id,
@@ -37,14 +38,30 @@ const addReview = async (req, res) => {
     } = req.body;
 
     try {
+
         await db.query(
             `INSERT INTO Reviews
-            (customer_name, product_id, product_name, rating, comment)
-            VALUES (?, ?, ?, ?, ?)`,
-            [customer_name, product_id, product_name, rating, comment]
+    (
+        customer_name,
+        product_id,
+        product_name,
+        rating,
+        comment,
+        created_at
+    )
+    VALUES (
+        ?, ?, ?, ?, ?,
+        DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
+    )`,
+            [
+                customer_name,
+                product_id,
+                product_name,
+                rating,
+                comment
+            ]
         );
 
-        // TẠO THÔNG BÁO CHO ADMIN
         await createReviewNotification({
             customer_name: customer_name,
             product_name: product_name,
@@ -54,7 +71,9 @@ const addReview = async (req, res) => {
         res.send("ok");
 
     } catch (err) {
+
         res.status(500).send(err.message);
+
     }
 };
 
@@ -105,7 +124,7 @@ const replyReview = async (req, res) => {
             `UPDATE Reviews
              SET
                 shop_reply = ?,
-                reply_at = NOW()
+                reply_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
              WHERE id = ?`,
             [shop_reply, id]
         );
@@ -187,7 +206,7 @@ const fixReplyReview = async (req, res) => {
             `UPDATE Reviews
              SET
                 shop_reply = ?,
-                reply_at = NOW()
+                reply_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
              WHERE id = ?`,
             [shop_reply, id]
         );

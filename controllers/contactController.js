@@ -26,13 +26,14 @@ const sendContact = async (req, res) => {
     try {
         await db.query(
             `INSERT INTO contact
-            (
-                name,
-                email,
-                mess,
-                status
-            )
-            VALUES (?, ?, ?, ?)`,
+    (
+        name,
+        email,
+        mess,
+        status,
+        created_at
+    )
+    VALUES (?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR))`,
             [name, email, mess, 'Chưa đọc']
         );
 

@@ -1,3 +1,4 @@
+
 const { db } = require("../config/db");
 
 const multer = require("multer");
@@ -99,9 +100,17 @@ const sendMessage = async (req, res) => {
                 sender,
                 message_type,
                 message_text,
-                is_read
+                is_read,
+                created_at
             )
-            VALUES (?, 'user', 'text', ?, 0)`,
+            VALUES (
+                ?, 
+                'user', 
+                'text', 
+                ?, 
+                0,
+                DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
+            )`,
 
             [user_id, message]
 
@@ -181,9 +190,18 @@ const sendImage = [
                     message_type,
                     file_name,
                     file_url,
-                    is_read
+                    is_read,
+                    created_at
                 )
-                VALUES (?, 'user', 'image', ?, ?, 0)`,
+                VALUES (
+                    ?, 
+                    'user', 
+                    'image', 
+                    ?, 
+                    ?, 
+                    0,
+                    DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
+                )`,
 
                 [user_id, file_name, file_url]
 
@@ -273,9 +291,18 @@ const sendFile = [
                     message_type,
                     file_name,
                     file_url,
-                    is_read
+                    is_read,
+                    created_at
                 )
-                VALUES (?, 'user', 'file', ?, ?, 0)`,
+                VALUES (
+                    ?, 
+                    'user', 
+                    'file', 
+                    ?, 
+                    ?, 
+                    0,
+                    DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
+                )`,
 
                 [user_id, file_name, file_url]
 
@@ -324,7 +351,7 @@ const getMessages = async (req, res) => {
         const user_id = req.session.user.id;
 
 
-        // LẤY TIN NHẮN
+        // LẤY TIN NHẮN THEO THỨ TỰ GỬI
 
         const [result] = await db.query(
 
@@ -339,7 +366,7 @@ const getMessages = async (req, res) => {
                 created_at
             FROM Messages
             WHERE user_id = ?
-            ORDER BY created_at ASC`,
+            ORDER BY id ASC`,
 
             [user_id]
 

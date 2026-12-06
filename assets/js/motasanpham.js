@@ -295,10 +295,20 @@ function loadReviews() {
 
                 if (review.created_at) {
 
-                    reviewDate =
-                        review.created_at
-                            .replace("T", " ")
-                            .slice(0, 16);
+                    const date = new Date(review.created_at);
+
+                    reviewDate = new Intl.DateTimeFormat(
+                        "vi-VN",
+                        {
+                            timeZone: "Asia/Ho_Chi_Minh",
+                            day: "2-digit",
+                            month: "2-digit",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            hour12: false
+                        }
+                    ).format(date);
 
                 }
 
@@ -320,10 +330,20 @@ function loadReviews() {
 
                     if (review.reply_at) {
 
-                        replyDate =
-                            review.reply_at
-                                .replace("T", " ")
-                                .slice(0, 16);
+                        const date = new Date(review.reply_at);
+
+                        replyDate = new Intl.DateTimeFormat(
+                            "vi-VN",
+                            {
+                                timeZone: "Asia/Ho_Chi_Minh",
+                                day: "2-digit",
+                                month: "2-digit",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                hour12: false
+                            }
+                        ).format(date);
 
                     }
 

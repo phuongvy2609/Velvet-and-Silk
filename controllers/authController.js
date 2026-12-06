@@ -21,8 +21,9 @@ const register = async (req, res) => {
         }
 
         const [result] = await db.query(
-            `INSERT INTO users (fullname, phone, email, password)
-             VALUES (?, ?, ?, ?)`,
+            `INSERT INTO users
+            (fullname, phone, email, password, created_at)
+            VALUES (?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR))`,
             [fullname, phone, email, password]
         );
 

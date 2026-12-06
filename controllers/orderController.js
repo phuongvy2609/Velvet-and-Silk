@@ -232,9 +232,9 @@ const createOrder = async (req, res) => {
                 total,
                 payment_status,
                 created_at,
-                status
+                                status
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR), ?)
         `, [
             user_id,
             ho,
