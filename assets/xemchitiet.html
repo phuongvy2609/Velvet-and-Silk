@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="css/notice.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <div id="header"></div>
 
@@ -23,41 +25,41 @@
 
             <div class="content-card">
                 <div class="order-id">Mã Đơn: </div>
-                
+
                 <div class="info">
                     <div class="info-item">
                         <i class="fas fa-user"></i>
-                        <span class="label">Người nhận:</span> 
+                        <span class="label">Người nhận:</span>
                         <span class="receiver"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-envelope"></i>
-                        <span class="label">Email:</span> 
+                        <span class="label">Email:</span>
                         <span class="email"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-phone"></i>
-                        <span class="label">Số điện thoại:</span> 
+                        <span class="label">Số điện thoại:</span>
                         <span class="phone"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span class="label">Địa chỉ nhận:</span> 
+                        <span class="label">Địa chỉ nhận:</span>
                         <span class="address"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-credit-card"></i>
-                        <span class="label">Phương thức thanh toán:</span> 
+                        <span class="label">Phương thức thanh toán:</span>
                         <span class="payment-method"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-truck"></i>
-                        <span class="label">Phương thức giao hàng:</span> 
+                        <span class="label">Phương thức giao hàng:</span>
                         <span class="shipping-method-info"></span>
                     </div>
                     <div class="info-item">
                         <i class="fas fa-clock"></i>
-                        <span class="label">Thời gian:</span> 
+                        <span class="label">Thời gian:</span>
                         <span class="order-time"></span>
                     </div>
                 </div>
@@ -90,22 +92,57 @@
 
             <div class="summary">
                 <div class="total">
-                    <span>Tổng tiền:</span> 
+                    <span>Tổng tiền:</span>
                     <span class="total-money"> </span>
                 </div>
             </div>
+
+            <!-- THANH TOÁN CHUYỂN KHOẢN SEPAY -->
+            <div class="sepay-payment" style="display: none;">
+
+                <hr class="divider">
+
+                <div class="sepay-status">
+                    <i class="fas fa-clock"></i>
+                    <span class="payment-status-text">Đang chờ thanh toán</span>
+                </div>
+
+                <div class="sepay-qr">
+                    <h3>Quét mã QR để thanh toán</h3>
+
+                    <img id="sepayQR" src="" alt="QR thanh toán">
+
+                    <p>Ngân hàng: MB BANK</p>
+                    <p>Số tài khoản: 0383577505</p>
+                    <p>Chủ tài khoản: NGUYỄN NGỌC PHƯƠNG VY</p>
+
+                    <div class="sepay-amount">
+                        Số tiền cần thanh toán:
+                        <strong id="sepayAmount"></strong>
+                    </div>
+
+                    <div class="sepay-code">
+                        Nội dung chuyển khoản:
+                        <strong id="sepayCode"></strong>
+                    </div>
+                </div>
+
+            </div>
+
             <div class="nut-btn">
                 <a href="index.html"><button class="btn btn-home"><i class="fas fa-home"></i> Về trang chủ</button></a>
-                <a href="lichsudathang.html"><button class="btn btn-view"><i class="fas fa-shopping-bag"></i> Xem đơn hàng</button></a>
+                <a href="lichsudathang.html"><button class="btn btn-view"><i class="fas fa-shopping-bag"></i> Xem đơn
+                        hàng</button></a>
             </div>
         </div>
     </main>
-<div class="notice"></div>
-<div id="footer"></div>
+    <div class="notice"></div>
+    <div id="footer"></div>
 
-<script src="js/header.js"></script>
-<script src="js/xemchitiet.js"></script>
-<script src="js/notice.js"></script>
-<script src="js/notificationUser.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/xemchitiet.js"></script>
+    <script src="js/notice.js"></script>
+    <script src="js/notificationUser.js"></script>
 </body>
+
 </html>

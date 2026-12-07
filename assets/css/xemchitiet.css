@@ -284,6 +284,96 @@
     margin-bottom: 20px;
 }
 
+
+/* ========================================
+   THANH TOÁN SEPAY
+======================================== */
+
+.sepay-payment {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.sepay-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.sepay-status i {
+    font-size: 22px;
+    color: #d97706;
+}
+
+.sepay-qr {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto 25px;
+    padding: 25px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.sepay-qr h3 {
+    margin-bottom: 18px;
+    color: #333;
+}
+
+.sepay-qr img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.sepay-qr p {
+    margin: 9px 0;
+    color: #444;
+    font-size: 15px;
+}
+
+.sepay-amount,
+.sepay-code {
+    margin-top: 18px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 8px;
+    color: #333;
+}
+
+.sepay-amount strong,
+.sepay-code strong {
+    display: block;
+    margin-top: 8px;
+    color: #b4235a;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 375px) {
+
+    .sepay-qr {
+        padding: 15px;
+    }
+
+    .sepay-qr img {
+        width: 220px;
+    }
+
+    .sepay-status {
+        font-size: 16px;
+    }
+
+}
+
+
 /* ==================== DESKTOP LỚN > 1200px ==================== */
 
 @media (min-width: 1200px) {

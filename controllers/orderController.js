@@ -1,5 +1,6 @@
 
 const { db } = require('../config/db');
+const crypto = require('crypto');
 
 const {
     createOrderNotification
@@ -259,6 +260,24 @@ const createOrder = async (req, res) => {
         // LẤY ID ĐƠN HÀNG VỪA TẠO
         const order_id = result.insertId;
 
+        // TẠO MÃ THANH TOÁN RIÊNG CHO ĐƠN CHUYỂN KHOẢN
+        const payment_code =
+            payment_method === "Chuyển khoản - Thanh toán trước khi nhận hàng"
+                ? `VLS${order_id}`
+                : null;
+
+        // LƯU MÃ THANH TOÁN VÀO DATABASE
+        if (payment_code) {
+            await db.query(`
+        UPDATE Orders
+        SET payment_code = ?
+        WHERE order_id = ?
+    `, [
+                payment_code,
+                order_id
+            ]);
+        }
+
 
         // ========================================
         // TRỪ TỒN KHO
@@ -351,7 +370,8 @@ const createOrder = async (req, res) => {
         // ========================================
 
         res.json({
-            order_id: order_id
+            order_id: order_id,
+            payment_code: payment_code
         });
 
 
@@ -364,6 +384,7 @@ const createOrder = async (req, res) => {
     }
 
 };
+
 
 
 // ========================================
@@ -394,6 +415,9 @@ const getOrderById = async (req, res) => {
                 discount,
                 voucher_code,
                 payment_method,
+                payment_status,
+                payment_code,
+                paid_at,
                 DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s') AS created_at,
                 total,
                 status
@@ -412,6 +436,153 @@ const getOrderById = async (req, res) => {
     }
 
 };
+
+
+
+
+const sepayWebhook = async (req, res) => {
+
+    try {
+
+        const secret = process.env.SEPAY_WEBHOOK_SECRET;
+        const bankAccount = process.env.SEPAY_ACCOUNT_NUMBER;
+
+        // KIỂM TRA CẤU HÌNH
+        if (!secret || !bankAccount) {
+            return res.status(500).json({
+                success: false
+            });
+        }
+
+        // LẤY RAW BODY
+        if (!Buffer.isBuffer(req.body)) {
+            return res.status(400).json({
+                success: false
+            });
+        }
+
+        const rawBody = req.body.toString('utf8');
+
+        // LẤY HEADER SEPAY
+        const signature = req.headers['x-sepay-signature'];
+        const timestamp = req.headers['x-sepay-timestamp'];
+
+        if (!signature || !timestamp) {
+            return res.status(401).json({
+                success: false
+            });
+        }
+
+        // KIỂM TRA TIMESTAMP - CHỐNG GỬI LẠI REQUEST CŨ
+        const timestampNumber = Number(timestamp);
+
+        if (
+            !Number.isInteger(timestampNumber) ||
+            Math.abs(Date.now() / 1000 - timestampNumber) > 300
+        ) {
+            return res.status(401).json({
+                success: false
+            });
+        }
+
+        // TẠO CHỮ KÝ HMAC
+        const expectedSignature =
+            'sha256=' +
+            crypto
+                .createHmac('sha256', secret)
+                .update(`${timestamp}.${rawBody}`)
+                .digest('hex');
+
+        // SO SÁNH CHỮ KÝ AN TOÀN
+        const receivedBuffer = Buffer.from(signature);
+        const expectedBuffer = Buffer.from(expectedSignature);
+
+        if (
+            receivedBuffer.length !== expectedBuffer.length ||
+            !crypto.timingSafeEqual(receivedBuffer, expectedBuffer)
+        ) {
+            return res.status(401).json({
+                success: false
+            });
+        }
+
+        // ĐỌC DỮ LIỆU GIAO DỊCH
+        const data = JSON.parse(rawBody);
+
+        const transactionId = Number(data.id);
+        const transferAmount = Number(data.transferAmount);
+        const paymentCode = String(data.code || '').trim();
+
+        // CHỈ NHẬN TIỀN VÀO
+        if (
+            !Number.isSafeInteger(transactionId) ||
+            transactionId <= 0 ||
+            data.transferType !== 'in' ||
+            !Number.isFinite(transferAmount) ||
+            transferAmount <= 0 ||
+            !paymentCode
+        ) {
+            return res.json({
+                success: true
+            });
+        }
+
+        // KIỂM TRA ĐÚNG TÀI KHOẢN NGÂN HÀNG
+        if (String(data.accountNumber) !== String(bankAccount)) {
+            return res.json({
+                success: true
+            });
+        }
+
+        // KIỂM TRA GIAO DỊCH ĐÃ ĐƯỢC XỬ LÝ CHƯA
+        const [duplicate] = await db.query(`
+            SELECT order_id
+            FROM Orders
+            WHERE sepay_transaction_id = ?
+            LIMIT 1
+        `, [transactionId]);
+
+        if (duplicate.length > 0) {
+            return res.json({
+                success: true
+            });
+        }
+
+        // CHỈ CẬP NHẬT ĐƠN ĐÚNG MÃ, ĐÚNG TIỀN, CHƯA THANH TOÁN
+        const [result] = await db.query(`
+            UPDATE Orders
+            SET
+                payment_status = 'Đã thanh toán',
+                sepay_transaction_id = ?,
+                paid_at = DATE_ADD(UTC_TIMESTAMP(), INTERVAL 7 HOUR)
+            WHERE payment_code = ?
+            AND total = ?
+            AND payment_method = 'Chuyển khoản - Thanh toán trước khi nhận hàng'
+            AND payment_status = 'Chưa thanh toán'
+            AND status <> 'Đã hủy'
+            AND sepay_transaction_id IS NULL
+        `, [
+            transactionId,
+            paymentCode,
+            transferAmount
+        ]);
+
+        // TRẢ THÀNH CÔNG ĐỂ SEPAY KHÔNG GỬI LẠI
+        // NẾU KHÔNG CÓ ĐƠN KHỚP THÌ KHÔNG ĐÁNH DẤU ĐÃ THANH TOÁN
+        return res.json({
+            success: true
+        });
+
+    } catch (error) {
+
+        return res.status(500).json({
+            success: false
+        });
+
+    }
+
+};
+
 
 
 // ========================================
@@ -856,6 +1027,6 @@ module.exports = {
     deleteOrder,
     getOrderOverview,
     updateMembershipRank,
-    syncMembershipRank
-
+    syncMembershipRank,
+    sepayWebhook
 };

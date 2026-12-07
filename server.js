@@ -5,6 +5,12 @@ const app = express();
 // KẾT NỐI MYSQL
 const { connectDB } = require('./config/db');
 
+// GIỮ NGUYÊN BODY GỐC CHO WEBHOOK SEPAY
+app.use('/sepay-webhook', express.raw({
+    type: 'application/json'
+}));
+
+// PARSE JSON CHO CÁC API KHÁC
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

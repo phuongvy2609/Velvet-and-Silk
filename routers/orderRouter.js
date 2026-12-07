@@ -1,17 +1,18 @@
 const express = require('express');
 const router = express.Router();
 
-const { 
-    createOrder, 
-    getOrderById, 
-    getOrderProducts, 
-    getOrderHistory, 
-    cancelOrder, 
-    getAllOrders, 
-    updateOrderStatus, 
-    deleteOrder, 
+const {
+    createOrder,
+    getOrderById,
+    getOrderProducts,
+    getOrderHistory,
+    cancelOrder,
+    getAllOrders,
+    updateOrderStatus,
+    deleteOrder,
     getOrderOverview,
-    syncMembershipRank
+    syncMembershipRank,
+    sepayWebhook
 } = require('../controllers/orderController');
 const isAdmin = require('../middleware/isAdmin');
 
@@ -25,5 +26,7 @@ router.put('/orders/:order_id/status', updateOrderStatus);
 router.delete('/orders/:order_id', isAdmin, deleteOrder);
 router.get('/order-overview', getOrderOverview);
 router.get('/sync-membership-rank', syncMembershipRank);
+router.post('/sepay-webhook', sepayWebhook);
+
 
 module.exports = router;
