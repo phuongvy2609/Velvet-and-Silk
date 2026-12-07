@@ -478,76 +478,296 @@ body.sidebar-collapsed .main-content {
 }
 
 
+
 /* ========================================
    RESPONSIVE 1440PX
+   TRANG QUẢN LÝ VOUCHER
 ======================================== */
 
-@media screen and (min-width: 1201px) {
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+
+    /* ========================================
+       KHUNG CHÍNH
+    ======================================== */
 
     .main-content {
-        margin-left: 60px;
-        width: calc(100% - 60px);
-        padding: 40px;
+        margin-left: 280px;
+        width: calc(100% - 280px);
+
+        padding: 30px 35px;
+
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     body.sidebar-collapsed .main-content {
-        margin-left: 60px;
-        width: calc(100% - 60px);
+        margin-left: 150px;
+        width: calc(100% - 150px);
     }
 
-    br {
-        display: none;
-    }
-
-    .admin-header .page-title {
-        font-size: 34px;
-    }
-
-    .notification-btn {
-        transform: translateX(20px);
-    }
+    /* ========================================
+       BẢNG VOUCHER
+    ======================================== */
 
     .table-container {
-        width: calc(100% - 0px);
-        max-width: none;
-        max-height: 500px;
+        position: relative;
+        z-index: 1;
+
+        width: 100%;
+        max-width: 100%;
+
+        max-height: 550px;
+
         overflow-x: auto;
         overflow-y: auto;
-        border-radius: 8px;
+
+        border-radius: 10px;
     }
 
     .product-table {
-        width: 140%;
-        min-width: 1000px;
+        width: 100%;
+        min-width: 1100px;
+
+        table-layout: fixed;
+        border-collapse: collapse;
     }
+
+    /* ========================================
+       CHIỀU RỘNG CÁC CỘT
+    ======================================== */
+
+    .product-table th:nth-child(1) {
+        width: 7%;
+    }
+
+    .product-table th:nth-child(2) {
+        width: 18%;
+    }
+
+    .product-table th:nth-child(3) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(4) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(5) {
+        width: 18%;
+    }
+
+    .product-table th:nth-child(6) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(7) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(8) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(9) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(10) {
+        width: 25%;
+    }
+
+    /* ========================================
+       TIÊU ĐỀ BẢNG
+    ======================================== */
 
     .product-table th {
         padding: 12px 8px;
-        font-size: 17px;
+
+        font-size: 14px;
+        line-height: 1.4;
+
+        text-align: center;
+        vertical-align: middle;
+
+        white-space: normal;
+        overflow-wrap: break-word;
     }
+
+    /* ========================================
+       NỘI DUNG BẢNG
+    ======================================== */
 
     .product-table td {
-        padding: 10px 8px;
-        font-size: 16px;
+        padding: 11px 8px;
+
+        font-size: 13px;
+        line-height: 1.5;
+
+        text-align: center;
+        vertical-align: middle;
+
+        white-space: normal;
+        overflow-wrap: break-word;
     }
 
+    .product-table td:first-child {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    /* ========================================
+       CỘT CUỐI
+    ======================================== */
+
+    .product-table td:last-child {
+        padding: 9px 6px;
+        white-space: normal;
+    }
+
+    .product-table td:last-child button {
+        padding: 8px 11px;
+
+        font-size: 12px;
+        border-radius: 8px;
+
+        white-space: nowrap;
+    }
+
+    /* ========================================
+       NÚT SỬA VÀ XÓA
+    ======================================== */
+
     .product-table .edit-btn {
-        padding: 9px 15px;
-        font-size: 14px;
+        padding: 8px 11px;
+        font-size: 12px;
+        border-radius: 8px;
     }
 
     .product-table .delete-btn {
-        padding: 8px 16px;
-        font-size: 14px;
+        padding: 8px 11px;
+        font-size: 12px;
+        border-radius: 8px;
     }
+
+    /* ========================================
+       NÚT THÊM VOUCHER
+    ======================================== */
+
+    .add-products {
+        position: relative;
+        z-index: 1;
+
+        display: flex;
+        justify-content: flex-start;
+
+        margin: 15px 0 22px;
+    }
+
+    .add-products .add-product-btn {
+        padding: 11px 17px;
+        font-size: 15px;
+
+        transform: none;
+    }
+
+    /* ========================================
+       LỚP PHỦ FORM VOUCHER
+    ======================================== */
+
+    .add-product-overlay {
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 99999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        margin: 0;
+        padding: 25px;
+
+        background: rgba(0, 0, 0, 0.50);
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-sizing: border-box;
+    }
+
+    /* ========================================
+   FORM THÊM VOUCHER - 1440PX
+======================================== */
 
     .add-product-form {
-        width: 500px;
-        max-width: 90%;
-        padding: 25px;
+        position: relative;
+        z-index: 100000;
+
+        display: block;
+
+        width: 560px;
+        max-width: 95%;
+
+        max-height: 85vh;
+        max-height: 85dvh;
+
+        margin: auto;
+        padding: 22px 28px;
+
+        background: #e0f6e5;
+        border-radius: 16px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-sizing: border-box;
+        flex-shrink: 0;
     }
 
+    /* TIÊU ĐỀ */
+
+    .add-product-form h2 {
+        font-size: 23px;
+        margin-bottom: 17px;
+        text-align: center;
+    }
+
+    /* Ô NHẬP */
+
+    .add-product-form input,
+    .add-product-form select,
+    .add-product-form textarea,
+    #voucherType,
+    #voucherStatus,
+    #voucherStartDate,
+    #voucherEndDate {
+        width: 100%;
+
+        font-size: 14px;
+        padding: 9px 12px;
+
+        margin-bottom: 8px;
+
+        box-sizing: border-box;
+    }
+
+    /* NÚT LƯU VÀ HỦY */
+
+    .form-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        gap: 25px;
+        margin-top: 10px;
+    }
 }
+
 
 
 /* ========================================
@@ -556,10 +776,16 @@ body.sidebar-collapsed .main-content {
 
 @media screen and (min-width: 993px) and (max-width: 1024px) {
 
+    /* ========================================
+       KHUNG CHÍNH
+    ======================================== */
+
     .main-content {
         margin-left: 240px;
         width: calc(100% - 240px);
         padding: 25px 20px;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     body.sidebar-collapsed .main-content {
@@ -567,11 +793,17 @@ body.sidebar-collapsed .main-content {
         width: calc(100% - 80px);
     }
 
-    /* BẢNG VOUCHER */
+    /* ========================================
+       BẢNG VOUCHER
+    ======================================== */
 
     .table-container {
+        position: relative;
+        z-index: 1;
+
         width: 100%;
         max-height: 450px;
+
         overflow-x: auto;
         overflow-y: auto;
     }
@@ -579,41 +811,80 @@ body.sidebar-collapsed .main-content {
     .product-table {
         width: 100%;
         min-width: 1000px;
+
         table-layout: fixed;
         border-collapse: collapse;
     }
 
-    /* CHIỀU RỘNG CÁC CỘT */
+    /* ========================================
+       CHIỀU RỘNG CÁC CỘT
+    ======================================== */
 
-    .product-table th:nth-child(1) { width: 7%; }
-    .product-table th:nth-child(2) { width: 18%; }
-    .product-table th:nth-child(3) { width: 15%; }
-    .product-table th:nth-child(4) { width: 15%; }
-    .product-table th:nth-child(5) { width: 18%; }
-    .product-table th:nth-child(6) { width: 20%; }
-    .product-table th:nth-child(7) { width: 20%; }
-    .product-table th:nth-child(8) { width: 15%; }
-    .product-table th:nth-child(9) { width: 20%; }
-    .product-table th:nth-child(10) { width: 25%; }
+    .product-table th:nth-child(1) {
+        width: 7%;
+    }
 
-    /* TIÊU ĐỀ BẢNG */
+    .product-table th:nth-child(2) {
+        width: 18%;
+    }
+
+    .product-table th:nth-child(3) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(4) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(5) {
+        width: 18%;
+    }
+
+    .product-table th:nth-child(6) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(7) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(8) {
+        width: 15%;
+    }
+
+    .product-table th:nth-child(9) {
+        width: 20%;
+    }
+
+    .product-table th:nth-child(10) {
+        width: 25%;
+    }
+
+    /* ========================================
+       TIÊU ĐỀ BẢNG
+    ======================================== */
 
     .product-table th {
         padding: 8px 4px;
         font-size: 12px;
         line-height: 1.3;
+
         white-space: normal;
         overflow-wrap: break-word;
     }
 
-    /* NỘI DUNG BẢNG */
+    /* ========================================
+       NỘI DUNG BẢNG
+    ======================================== */
 
     .product-table td {
         padding: 8px 4px;
         font-size: 12px;
         line-height: 1.4;
+
         vertical-align: middle;
         text-align: center;
+
         white-space: normal;
         overflow-wrap: break-word;
     }
@@ -623,7 +894,9 @@ body.sidebar-collapsed .main-content {
         white-space: nowrap;
     }
 
-    /* CỘT CUỐI */
+    /* ========================================
+       CỘT CUỐI
+    ======================================== */
 
     .product-table td:last-child {
         padding: 6px 3px;
@@ -637,7 +910,9 @@ body.sidebar-collapsed .main-content {
         white-space: nowrap;
     }
 
-    /* NÚT SỬA VÀ XÓA */
+    /* ========================================
+       NÚT SỬA VÀ XÓA
+    ======================================== */
 
     .product-table .edit-btn {
         padding: 6px 7px;
@@ -649,9 +924,14 @@ body.sidebar-collapsed .main-content {
         font-size: 11px;
     }
 
-    /* NÚT THÊM VOUCHER */
+    /* ========================================
+       NÚT THÊM VOUCHER
+    ======================================== */
 
     .add-products {
+        position: relative;
+        z-index: 1;
+
         margin: 10px 0 18px;
     }
 
@@ -660,32 +940,116 @@ body.sidebar-collapsed .main-content {
         font-size: 14px;
     }
 
-    /* FORM VOUCHER */
+    /* ========================================
+       LỚP PHỦ FORM VOUCHER
+    ======================================== */
+
+    .add-product-overlay {
+        position: fixed !important;
+
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        z-index: 2147483647;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+
+        margin: 0;
+        padding: 20px;
+
+        background: rgba(0, 0, 0, 0.50);
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-sizing: border-box;
+    }
+
+    /* ========================================
+       FORM THÊM VOUCHER
+    ======================================== */
 
     .add-product-form {
+        position: relative;
+
+        z-index: 2147483647;
+
+        display: block;
+
         width: 500px;
         max-width: 95%;
-        padding: 25px;
+
+        max-height: 88vh;
+        max-height: 88dvh;
+
+        margin: auto;
+        padding: 22px;
+
+        background: #e0f6e5;
+
+        border-radius: 15px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        box-sizing: border-box;
+
+        flex-shrink: 0;
     }
+
+    /* ========================================
+       TIÊU ĐỀ FORM
+    ======================================== */
 
     .add-product-form h2 {
         font-size: 21px;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
+
+        text-align: center;
     }
 
+    /* ========================================
+       Ô NHẬP THÔNG TIN VOUCHER
+    ======================================== */
+
     .add-product-form input,
+    .add-product-form select,
+    .add-product-form textarea,
     #voucherType,
     #voucherStatus,
     #voucherStartDate,
     #voucherEndDate {
+        width: 100%;
+
         font-size: 14px;
-        padding: 9px;
+        padding: 9px 11px;
+
+        margin-bottom: 10px;
+
+        box-sizing: border-box;
     }
+
+    /* ========================================
+       NÚT LƯU VÀ HỦY
+    ======================================== */
 
     .form-buttons {
-        gap: 30px;
-    }
+        display: flex;
+        justify-content: center;
+        align-items: center;
 
+        gap: 25px;
+
+        margin-top: 12px;
+    }
 }
 
 
@@ -1193,7 +1557,7 @@ body.sidebar-collapsed .main-content {
     }
 
     .notification-btn {
-        transform: scale(0.82);
+        transform: scale(0.9);
     }
 
     .add-products .add-product-btn {

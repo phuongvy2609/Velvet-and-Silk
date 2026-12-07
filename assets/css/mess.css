@@ -5,7 +5,6 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
     background: #eaf4f2;
     min-height: 100vh;
     margin: 0;
@@ -177,11 +176,9 @@ body.sidebar-collapsed .mess-container {
 }
 
 .customer-item.active {
-    background: linear-gradient(
-        135deg,
-        #cdece6,
-        #e3f6f2
-    );
+    background: linear-gradient(135deg,
+            #cdece6,
+            #e3f6f2);
     box-shadow: inset 4px 0 0 #079481;
 }
 
@@ -193,11 +190,9 @@ body.sidebar-collapsed .mess-container {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        #078f7e,
-        #35b9a7
-    );
+    background: linear-gradient(135deg,
+            #078f7e,
+            #35b9a7);
     color: #ffffff;
     font-size: 14px;
     font-weight: bold;
@@ -274,12 +269,10 @@ body.sidebar-collapsed .mess-container {
     padding: 0 22px;
     display: flex;
     align-items: center;
-    background: linear-gradient(
-        135deg,
-        #006f63,
-        #008f80 50%,
-        #12a995
-    );
+    background: linear-gradient(135deg,
+            #006f63,
+            #008f80 50%,
+            #12a995);
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(0, 111, 99, 0.22);
     z-index: 2;
@@ -380,11 +373,9 @@ body.sidebar-collapsed .mess-container {
     min-height: 0;
     padding: 25px 5%;
     background:
-        radial-gradient(
-            circle at top right,
+        radial-gradient(circle at top right,
             rgba(25, 169, 149, 0.16),
-            transparent 35%
-        ),
+            transparent 35%),
         #edf7f5;
     overflow-y: auto;
 }
@@ -434,11 +425,9 @@ body.sidebar-collapsed .mess-container {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        #078f7e,
-        #3abca9
-    );
+    background: linear-gradient(135deg,
+            #078f7e,
+            #3abca9);
     color: #ffffff;
     font-size: 10px;
     font-weight: bold;
@@ -446,11 +435,9 @@ body.sidebar-collapsed .mess-container {
 }
 
 .user-message .message-avatar {
-    background: linear-gradient(
-        135deg,
-        #607d78,
-        #8aa49f
-    );
+    background: linear-gradient(135deg,
+            #607d78,
+            #8aa49f);
 }
 
 .message-content {
@@ -469,11 +456,9 @@ body.sidebar-collapsed .mess-container {
 }
 
 .user-message .chat-message {
-    background: linear-gradient(
-        135deg,
-        #008f80,
-        #16aa97
-    );
+    background: linear-gradient(135deg,
+            #008f80,
+            #16aa97);
     color: #ffffff;
     border: none;
     border-radius: 15px 15px 5px 15px;
@@ -577,11 +562,9 @@ body.sidebar-collapsed .mess-container {
     flex-shrink: 0;
     border: none;
     border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        #007d70,
-        #12a995
-    );
+    background: linear-gradient(135deg,
+            #007d70,
+            #12a995);
     color: #ffffff;
     font-size: 17px;
     cursor: pointer;
@@ -590,11 +573,9 @@ body.sidebar-collapsed .mess-container {
 }
 
 .chat-input button:hover {
-    background: linear-gradient(
-        135deg,
-        #00685e,
-        #008f80
-    );
+    background: linear-gradient(135deg,
+            #00685e,
+            #008f80);
     transform: scale(1.05);
     box-shadow: 0 7px 17px rgba(0, 125, 112, 0.30);
 }
@@ -1661,464 +1642,328 @@ body.sidebar-collapsed .mess-container {
 }
 
 
+
+
+
 /* ========================================
    RESPONSIVE 425PX
+   TRANG CHAT QUẢN TRỊ - BỐ CỤC DỌC
 ======================================== */
 
-@media screen and (max-width: 425px) {
-
-    .mess-container {
-        width: calc(100% - 95px);
-        height: calc(100vh - 80px);
-        margin-left: 85px;
-        margin-top: 40px;
-    }
-
-    body.sidebar-collapsed .mess-container {
-        width: calc(100% - 95px);
-        margin-left: 80px;
-    }
-
-    .customer-list {
-        width: 130px;
-        min-width: 130px;
-    }
-
-    .list-header {
-        padding: 0 5px;
-    }
-
-    .list-header h2 {
-        font-size: 11px;
-        gap: 4px;
-    }
-
-    .list-header h2 i {
-        width: 25px;
-        height: 25px;
-        font-size: 11px;
-    }
-
-    .search-customer {
-        margin: 6px;
-        padding: 0 6px;
-    }
-
-    .customer-item {
-        gap: 4px;
-        padding: 7px 3px;
-    }
-
-    .customer-avatar {
-        width: 27px;
-        height: 27px;
-        font-size: 8px;
-    }
-
-    .customer-info h4 {
-        font-size: 9px;
-    }
-
-    .customer-info p {
-        font-size: 7px;
-    }
-
-    .chat-header {
-        padding: 0 5px;
-    }
-
-    .back-chat {
-        width: 25px;
-        height: 25px;
-        margin-right: 4px;
-    }
-
-    .shop-info {
-        gap: 4px;
-    }
-
-    .shop-avatar {
-        width: 26px;
-        height: 26px;
-        font-size: 8px;
-    }
-
-    .shop-name h3 {
-        font-size: 10px;
-    }
-
-    .shop-name span {
-        font-size: 7px;
-    }
-
-    #finishChat {
-        padding: 5px;
-        font-size: 7px;
-    }
-
-    .chat-content {
-        padding: 10px 2%;
-    }
-
-    .message-content {
-        max-width: 80%;
-    }
-
-    .chat-message {
-        padding: 6px 8px;
-        font-size: 9px;
-    }
-
-    .chat-input input {
-        height: 31px;
-        padding: 0 7px;
-    }
-
-    .chat-input button {
-        width: 32px;
-        height: 32px;
-    }
-
-    .emoji-box {
-        width: 220px;
-        height: 280px;
-    }
-
-}
-
-
-/* ========================================
-   RESPONSIVE 375PX
-======================================== */
-
-@media screen and (max-width: 375px) {
-
-    .mess-container {
-        width: calc(100% - 90px);
-        height: calc(100vh - 75px);
-        margin-left: 80px;
-        margin-top: 38px;
-    }
-
-    body.sidebar-collapsed .mess-container {
-        width: calc(100% - 90px);
-        margin-left: 75px;
-    }
-
-    .customer-list {
-        width: 115px;
-        min-width: 115px;
-    }
-
-    .list-header {
-        height: 46px;
-        padding: 0 4px;
-    }
-
-    .list-header h2 {
-        font-size: 10px;
-        gap: 3px;
-    }
-
-    .list-header h2 i {
-        width: 22px;
-        height: 22px;
-        font-size: 10px;
-    }
-
-    .search-customer {
-        height: 29px;
-        margin: 5px;
-        padding: 0 5px;
-        gap: 4px;
-    }
-
-    .search-customer i {
-        font-size: 10px;
-    }
-
-    .search-customer input,
-    .search-customer input::placeholder {
-        font-size: 9px;
-    }
-
-    .customer-item {
-        gap: 3px;
-        margin: 2px;
-        padding: 6px 2px;
-    }
-
-    .customer-avatar {
-        width: 24px;
-        height: 24px;
-        font-size: 7px;
-    }
-
-    .customer-info h4 {
-        font-size: 8px;
-    }
-
-    .customer-info p {
-        font-size: 6px;
-    }
-
-    .customer-badge {
-        min-width: 14px;
-        height: 14px;
-        padding: 0 3px;
-        margin-left: 2px;
-        font-size: 8px;
-        line-height: 14px;
-    }
-
-    .chat-header {
-        height: 46px;
-        padding: 0 4px;
-    }
-
-    .back-chat {
-        width: 22px;
-        height: 22px;
-        margin-right: 3px;
-        font-size: 10px;
-    }
-
-    .shop-info {
-        gap: 3px;
-    }
-
-    .shop-avatar {
-        width: 23px;
-        height: 23px;
-        font-size: 7px;
-    }
-
-    .shop-name h3 {
-        font-size: 9px;
-    }
-
-    .shop-name span {
-        font-size: 6px;
-    }
-
-    #finishChat {
-        padding: 4px;
-        font-size: 6px;
-        border-radius: 6px;
-    }
-
-    .chat-content {
-        padding: 8px 2%;
-    }
-
-    .message-row {
-        gap: 4px;
-        margin-bottom: 10px;
-    }
-
-    .message-avatar {
-        width: 22px;
-        height: 22px;
-        font-size: 7px;
-    }
-
-    .message-content {
-        max-width: 82%;
-    }
-
-    .chat-message {
-        padding: 6px 7px;
-        font-size: 8px;
-    }
-
-    .message-time,
-    .user-message .message-time {
-        font-size: 7px;
-    }
-
-    .chat-bottom {
-        padding: 4px 2% 7px;
-    }
-
-    .chat-tools button {
-        width: 26px;
-        height: 26px;
-        font-size: 13px;
-    }
-
-    .chat-input {
-        gap: 4px;
-    }
-
-    .chat-input input {
-        height: 29px;
-        padding: 0 6px;
-        font-size: 9px;
-    }
-
-    .chat-input button {
-        width: 29px;
-        height: 29px;
-        font-size: 11px;
-    }
-
-    .emoji-box {
-        width: 200px;
-        height: 260px;
-        padding: 5px;
-    }
-
-    .chat-image {
-        max-width: 140px;
-        max-height: 140px;
-    }
-
-    .file-message {
-        gap: 5px;
-        padding: 6px 7px;
-        font-size: 9px;
-    }
-
-    .file-message i {
-        font-size: 15px;
-    }
-
-    .chat-date-divider {
-        margin: 11px 0;
-    }
-
-    .chat-date-divider span {
-        padding: 4px 8px;
-        font-size: 8px;
-    }
-
-}
-
-
-/* ========================================
-   RESPONSIVE 320PX
-======================================== */
-
-@media screen and (max-width: 320px) {
+@media screen and (min-width: 377px) and (max-width: 426px) {
+
+    /* ========================================
+       TOÀN TRANG
+    ======================================== */
 
     body {
         overflow-x: hidden;
+        min-width: 0;
     }
 
+    /* ========================================
+       KHUNG TIN NHẮN
+    ======================================== */
+
     .mess-container {
-        width: calc(100% - 110px);
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 100px);
+        max-width: none;
+
+        height: calc(100vh - 100px);
+        height: calc(100dvh - 100px);
+
         min-width: 0;
-        height: calc(100vh - 70px);
-        margin-left: 80px;
-        margin-top: 35px;
-        overflow: hidden;
+        min-height: 0;
+
+        margin-left: 90px;
+        margin-right: 10px;
+        margin-top: 50px;
+
+        gap: 10px;
+
+        box-sizing: border-box;
+        transition: none;
     }
 
     body.sidebar-collapsed .mess-container {
-        width: calc(100% - 110px);
-        margin-left: 75px;
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 100px);
+        max-width: none;
+
+        height: calc(100vh - 100px);
+        height: calc(100dvh - 100px);
+
+        margin-left: 90px;
+        margin-right: 10px;
+        margin-top: 50px;
     }
+
+    /* ========================================
+       DANH SÁCH KHÁCH HÀNG
+    ======================================== */
 
     .customer-list {
-        width: 100px;
-        min-width: 100px;
-        border-radius: 10px 0 0 10px;
+        order: 1;
+
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        min-width: 0;
+
+        height: 180px;
+        min-height: 180px;
+        flex: 0 0 180px;
+
+        background: #ffffff;
+
+        border: 1px solid #c8ded9;
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        box-shadow: 0 6px 18px rgba(20, 90, 80, 0.10);
+
+        box-sizing: border-box;
     }
 
+    /* ========================================
+       HEADER DANH SÁCH
+    ======================================== */
+
     .list-header {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
         height: 42px;
-        padding: 0 3px;
+        min-height: 42px;
+
+        padding: 0 12px;
+
+        background: #ffffff;
+        border-bottom: 1px solid #d8e9e5;
+
+        box-sizing: border-box;
     }
 
     .list-header h2 {
-        font-size: 9px;
-        gap: 3px;
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+
+        font-size: 14px;
     }
 
     .list-header h2 i {
-        width: 20px;
-        height: 20px;
-        font-size: 9px;
-        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 29px;
+        height: 29px;
+
+        border-radius: 8px;
+
+        font-size: 14px;
     }
 
+    /* ========================================
+       TÌM KIẾM KHÁCH HÀNG
+    ======================================== */
+
     .search-customer {
-        height: 27px;
-        margin: 4px;
-        padding: 0 4px;
-        gap: 3px;
-        border-radius: 8px;
+        display: flex;
+        align-items: center;
+
+        width: auto;
+        height: 32px;
+        min-height: 32px;
+
+        margin: 7px 10px;
+        padding: 0 10px;
+
+        gap: 8px;
+
+        border-radius: 9px;
+
+        box-sizing: border-box;
     }
 
     .search-customer i {
-        font-size: 9px;
+        font-size: 13px;
+        flex-shrink: 0;
     }
 
-    .search-customer input,
-    .search-customer input::placeholder {
-        font-size: 8px;
+    .search-customer input {
+        width: 100%;
+        min-width: 0;
+
+        font-size: 12px;
     }
+
+    .search-customer input::placeholder {
+        font-size: 12px;
+    }
+
+    /* ========================================
+       DANH SÁCH CUSTOMER
+    ======================================== */
 
     .customer-items {
-        padding: 3px 3px 6px;
+        flex: 1;
+        min-height: 0;
+
+        padding: 4px 7px 7px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .customer-items::-webkit-scrollbar {
+        width: 4px;
     }
 
     .customer-item {
-        gap: 3px;
-        margin: 2px 1px;
-        padding: 5px 2px;
-        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 9px;
+
+        margin: 3px;
+        padding: 8px 9px;
+
+        border-radius: 9px;
     }
 
     .customer-avatar {
-        width: 21px;
-        height: 21px;
-        font-size: 6px;
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+
+        font-size: 12px;
     }
 
-    .customer-info h4 {
-        font-size: 7px;
-        margin-bottom: 2px;
-    }
-
-    .customer-info p {
-        font-size: 6px;
-    }
-
-    .customer-badge {
-        min-width: 13px;
-        height: 13px;
-        padding: 0 2px;
-        margin-left: 1px;
-        font-size: 7px;
-        line-height: 13px;
-    }
-
-    .chat-box {
-        border-radius: 0 10px 10px 0;
-    }
-
-    .chat-header {
-        height: 42px;
-        padding: 0 3px;
-    }
-
-    .back-chat {
-        width: 20px;
-        height: 20px;
-        margin-right: 2px;
-        font-size: 9px;
-    }
-
-    .shop-info {
-        gap: 2px;
+    .customer-info {
+        flex: 1;
         min-width: 0;
     }
 
+    .customer-info h4 {
+        margin-bottom: 3px;
+        font-size: 12px;
+    }
+
+    .customer-info p {
+        font-size: 10px;
+    }
+
+    .customer-name {
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .customer-badge {
+        min-width: 17px;
+        height: 17px;
+
+        padding: 0 4px;
+        margin-left: 4px;
+
+        font-size: 10px;
+        line-height: 17px;
+    }
+
+    .no-customer {
+        padding: 10px;
+        margin: 5px;
+
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    /* ========================================
+       KHUNG CHAT
+    ======================================== */
+
+    .chat-box {
+        order: 2;
+
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        height: auto;
+        flex: 1 1 0;
+
+        background: #ffffff;
+
+        border: 1px solid #c8ded9;
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        box-shadow: 0 6px 18px rgba(20, 90, 80, 0.10);
+
+        box-sizing: border-box;
+    }
+
+    /* ========================================
+       HEADER CHAT
+    ======================================== */
+
+    .chat-header {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        height: 60px;
+        min-height: 60px;
+
+        padding: 0 11px;
+        gap: 7px;
+
+        flex-shrink: 0;
+
+        box-sizing: border-box;
+    }
+
+    .back-chat {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+
+        margin-right: 4px;
+
+        font-size: 14px;
+    }
+
+    .shop-info {
+        display: flex;
+        align-items: center;
+
+        flex: 1;
+        min-width: 0;
+
+        gap: 8px;
+    }
+
     .shop-avatar {
-        width: 20px;
-        height: 20px;
-        font-size: 6px;
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+
+        font-size: 12px;
     }
 
     .shop-name {
@@ -2126,133 +1971,1266 @@ body.sidebar-collapsed .mess-container {
     }
 
     .shop-name h3 {
-        font-size: 8px;
-        margin-bottom: 1px;
+        margin-bottom: 3px;
+
+        font-size: 13px;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .shop-name span {
-        font-size: 5px;
+        font-size: 10px;
+        white-space: nowrap;
     }
 
     .shop-name span i {
-        margin-right: 2px;
-        font-size: 5px;
+        margin-right: 3px;
+        font-size: 8px;
     }
+
+    /* ========================================
+       NÚT TƯ VẤN XONG
+    ======================================== */
 
     #finishChat {
-        padding: 4px 3px;
-        font-size: 5px;
-        border-radius: 5px;
+        flex-shrink: 0;
+
+        margin-left: 4px;
+        padding: 7px 9px;
+
+        border-radius: 8px;
+        font-size: 8px;
     }
+
+    /* ========================================
+       NỘI DUNG CHAT
+    ======================================== */
 
     .chat-content {
-        padding: 7px 2%;
+        flex: 1;
+        min-height: 0;
+
+        padding: 13px 10px;
+
+        background:
+            radial-gradient(circle at top right,
+                rgba(25, 169, 149, 0.16),
+                transparent 35%),
+            #edf7f5;
+
+        overflow-x: hidden;
+        overflow-y: auto;
     }
 
+    .chat-content::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    /* ========================================
+       TIN NHẮN
+    ======================================== */
+
     .message-row {
-        gap: 3px;
-        margin-bottom: 8px;
+        display: flex;
+        align-items: flex-end;
+
+        gap: 7px;
+        margin-bottom: 14px;
     }
 
     .message-avatar {
-        width: 19px;
-        height: 19px;
-        font-size: 6px;
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+
+        font-size: 9px;
     }
 
     .message-content {
-        max-width: 84%;
+        max-width: 82%;
         min-width: 0;
     }
 
     .chat-message {
-        padding: 5px 6px;
-        font-size: 7px;
+        padding: 9px 11px;
+
+        font-size: 13px;
+        line-height: 1.45;
+
+        border-radius: 12px 12px 12px 4px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .user-message .chat-message {
+        border-radius: 12px 12px 4px 12px;
+    }
+
+    .message-time,
+    .user-message .message-time {
+        margin-top: 4px;
+        font-size: 10px;
+    }
+
+    /* ========================================
+       THANH NHẬP CHAT
+    ======================================== */
+
+    .chat-bottom {
+        position: relative;
+
+        padding: 7px 9px 10px;
+
+        flex-shrink: 0;
+    }
+
+    .chat-tools {
+        display: flex;
+        align-items: center;
+
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+
+    .chat-tools button {
+        width: 31px;
+        height: 31px;
+
+        font-size: 16px;
+    }
+
+    .chat-input {
+        display: flex;
+        align-items: center;
+
+        gap: 7px;
+    }
+
+    .chat-input input {
+        flex: 1;
+        min-width: 0;
+
+        height: 39px;
+        padding: 0 12px;
+
+        font-size: 13px;
+        border-radius: 20px;
+    }
+
+    .chat-input input::placeholder {
+        font-size: 12px;
+    }
+
+    .chat-input button {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+
+        font-size: 15px;
+    }
+
+    /* ========================================
+       EMOJI
+    ======================================== */
+
+    .emoji-box {
+        position: absolute;
+
+        left: 0;
+        bottom: 100%;
+
+        width: 100%;
+        max-width: 290px;
+        height: 290px;
+
+        padding: 7px;
+
+        border-radius: 11px;
+
+        transform: translateY(-9px);
+    }
+
+    /* ========================================
+       ẢNH TRONG TIN NHẮN
+    ======================================== */
+
+    .chat-image {
+        display: block;
+
+        max-width: 100%;
+        max-height: 200px;
+
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    /* ========================================
+       FILE TRONG TIN NHẮN
+    ======================================== */
+
+    .file-message {
+        display: flex;
+        align-items: center;
+
+        gap: 8px;
+
+        max-width: 100%;
+        padding: 9px 10px;
+
+        font-size: 12px;
         line-height: 1.4;
-        border-radius: 9px 9px 9px 3px;
+
+        border-radius: 9px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .file-message i {
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    /* ========================================
+       NGÀY TRONG CHAT
+    ======================================== */
+
+    .chat-date-divider {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        margin: 15px 0;
+    }
+
+    .chat-date-divider span {
+        padding: 5px 11px;
+
+        font-size: 11px;
+        border-radius: 16px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE 375PX (GỒM CẢ 360PX)
+   TRANG CHAT QUẢN TRỊ
+======================================== */
+
+@media screen and (min-width: 321px) and (max-width: 376px) {
+
+    /* ========================================
+       TOÀN TRANG
+    ======================================== */
+
+    body {
+        overflow-x: hidden;
+        min-width: 0;
+    }
+
+    /* ========================================
+       KHUNG TIN NHẮN
+    ======================================== */
+
+    .mess-container {
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 90px);
+        max-width: none;
+
+        height: calc(100vh - 100px);
+        height: calc(100dvh - 100px);
+
+        min-width: 0;
+
+        margin-left: 85px;
+        margin-right: 5px;
+        margin-top: 50px;
+
+        gap: 9px;
+        box-sizing: border-box;
+
+        transition: none;
+    }
+
+    body.sidebar-collapsed .mess-container {
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 90px);
+        max-width: none;
+
+        margin-left: 85px;
+    }
+
+    /* ========================================
+       DANH SÁCH KHÁCH HÀNG
+    ======================================== */
+
+    .customer-list {
+        order: 1;
+
+        width: 100%;
+        min-width: 0;
+
+        height: 165px;
+        min-height: 165px;
+        flex: 0 0 165px;
+
+        background: #ffffff;
+
+        border: 1px solid #c8ded9;
+        border-radius: 15px;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow: hidden;
+
+        box-shadow: 0 6px 18px rgba(20, 90, 80, 0.10);
+    }
+
+    /* ========================================
+       HEADER DANH SÁCH
+    ======================================== */
+
+    .list-header {
+        height: 39px;
+        min-height: 39px;
+
+        padding: 0 11px;
+
+        display: flex;
+        align-items: center;
+
+        border-bottom: 1px solid #d8e9e5;
+        background: #ffffff;
+    }
+
+    .list-header h2 {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        font-size: 13px;
+    }
+
+    .list-header h2 i {
+        width: 27px;
+        height: 27px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 8px;
+
+        font-size: 13px;
+    }
+
+    /* ========================================
+       TÌM KIẾM KHÁCH HÀNG
+    ======================================== */
+
+    .search-customer {
+        height: 30px;
+        min-height: 30px;
+
+        margin: 6px 9px;
+        padding: 0 9px;
+
+        display: flex;
+        align-items: center;
+        gap: 7px;
+
+        border-radius: 9px;
+    }
+
+    .search-customer i {
+        font-size: 12px;
+    }
+
+    .search-customer input {
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .search-customer input::placeholder {
+        font-size: 11px;
+    }
+
+    /* ========================================
+       DANH SÁCH CUSTOMER
+    ======================================== */
+
+    .customer-items {
+        flex: 1;
+        min-height: 0;
+
+        padding: 3px 6px 6px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .customer-items::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .customer-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 8px;
+
+        margin: 3px;
+        padding: 7px 8px;
+
+        border-radius: 9px;
+    }
+
+    .customer-avatar {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+
+        font-size: 11px;
+    }
+
+    .customer-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .customer-info h4 {
+        margin-bottom: 3px;
+        font-size: 11px;
+    }
+
+    .customer-info p {
+        font-size: 9px;
+    }
+
+    .customer-name {
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .customer-badge {
+        min-width: 16px;
+        height: 16px;
+
+        padding: 0 4px;
+        margin-left: 4px;
+
+        font-size: 9px;
+        line-height: 16px;
+    }
+
+    .no-customer {
+        padding: 9px;
+        margin: 5px;
+
+        font-size: 11px;
+        border-radius: 9px;
+    }
+
+    /* ========================================
+       KHUNG CHAT
+    ======================================== */
+
+    .chat-box {
+        order: 2;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        height: auto;
+        flex: 1 1 0;
+
+        display: flex;
+        flex-direction: column;
+
+        background: #ffffff;
+
+        border: 1px solid #c8ded9;
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        box-shadow: 0 6px 18px rgba(20, 90, 80, 0.10);
+    }
+
+    /* ========================================
+       HEADER CHAT
+    ======================================== */
+
+    .chat-header {
+        height: 56px;
+        min-height: 56px;
+
+        padding: 0 9px;
+        gap: 6px;
+
+        display: flex;
+        align-items: center;
+
+        flex-shrink: 0;
+    }
+
+    .back-chat {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+
+        margin-right: 4px;
+
+        font-size: 13px;
+    }
+
+    .shop-info {
+        min-width: 0;
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .shop-avatar {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+
+        font-size: 11px;
+    }
+
+    .shop-name {
+        min-width: 0;
+    }
+
+    .shop-name h3 {
+        margin-bottom: 2px;
+
+        font-size: 12px;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .shop-name span {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .shop-name span i {
+        margin-right: 3px;
+        font-size: 7px;
+    }
+
+    /* ========================================
+       NÚT TƯ VẤN XONG
+    ======================================== */
+
+    #finishChat {
+        flex-shrink: 0;
+
+        margin-left: 3px;
+        padding: 6px 7px;
+
+        border-radius: 8px;
+        font-size: 8px;
+    }
+
+    /* ========================================
+       NỘI DUNG CHAT
+    ======================================== */
+
+    .chat-content {
+        flex: 1;
+        min-height: 0;
+
+        padding: 12px 8px;
+
+        background:
+            radial-gradient(circle at top right,
+                rgba(25, 169, 149, 0.16),
+                transparent 35%),
+            #edf7f5;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .chat-content::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    /* ========================================
+       TIN NHẮN
+    ======================================== */
+
+    .message-row {
+        display: flex;
+        align-items: flex-end;
+
+        gap: 6px;
+        margin-bottom: 13px;
+    }
+
+    .message-avatar {
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+
+        font-size: 8px;
+    }
+
+    .message-content {
+        max-width: 82%;
+        min-width: 0;
+    }
+
+    .chat-message {
+        padding: 8px 10px;
+
+        font-size: 12px;
+        line-height: 1.45;
+
+        border-radius: 12px 12px 12px 4px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .user-message .chat-message {
+        border-radius: 12px 12px 4px 12px;
+    }
+
+    .message-time,
+    .user-message .message-time {
+        margin-top: 4px;
+        font-size: 9px;
+    }
+
+    /* ========================================
+       THANH NHẬP CHAT
+    ======================================== */
+
+    .chat-bottom {
+        position: relative;
+
+        padding: 6px 8px 9px;
+
+        flex-shrink: 0;
+    }
+
+    .chat-tools {
+        display: flex;
+        align-items: center;
+
+        gap: 3px;
+        margin-bottom: 3px;
+    }
+
+    .chat-tools button {
+        width: 29px;
+        height: 29px;
+
+        font-size: 15px;
+    }
+
+    .chat-input {
+        display: flex;
+        align-items: center;
+
+        gap: 6px;
+    }
+
+    .chat-input input {
+        flex: 1;
+        min-width: 0;
+
+        height: 36px;
+        padding: 0 11px;
+
+        font-size: 12px;
+        border-radius: 20px;
+    }
+
+    .chat-input input::placeholder {
+        font-size: 11px;
+    }
+
+    .chat-input button {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+
+        font-size: 14px;
+    }
+
+    /* ========================================
+       EMOJI
+    ======================================== */
+
+    .emoji-box {
+        position: absolute;
+
+        left: 0;
+        bottom: 100%;
+
+        width: 100%;
+        max-width: 270px;
+        height: 280px;
+
+        padding: 6px;
+
+        border-radius: 11px;
+
+        transform: translateY(-9px);
+    }
+
+    /* ========================================
+       ẢNH TRONG TIN NHẮN
+    ======================================== */
+
+    .chat-image {
+        display: block;
+
+        max-width: 100%;
+        max-height: 180px;
+
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    /* ========================================
+       FILE TRONG TIN NHẮN
+    ======================================== */
+
+    .file-message {
+        display: flex;
+        align-items: center;
+
+        gap: 7px;
+
+        max-width: 100%;
+        padding: 8px 9px;
+
+        font-size: 11px;
+        line-height: 1.4;
+
+        border-radius: 9px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .file-message i {
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    /* ========================================
+       NGÀY TRONG CHAT
+    ======================================== */
+
+    .chat-date-divider {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        margin: 14px 0;
+    }
+
+    .chat-date-divider span {
+        padding: 5px 10px;
+
+        font-size: 10px;
+        border-radius: 16px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE 320PX
+   TRANG CHAT QUẢN TRỊ
+======================================== */
+
+@media screen and (max-width: 320px) {
+
+    /* ========================================
+       TOÀN TRANG
+    ======================================== */
+
+    body {
+        overflow-x: hidden;
+        min-width: 0;
+    }
+
+    /* ========================================
+       KHUNG TIN NHẮN
+    ======================================== */
+
+    .mess-container {
+        display: flex;
+        flex-direction: column;
+
+        width: calc(100% - 90px);
+        max-width: none;
+        height: calc(100vh - 90px);
+        height: calc(100dvh - 90px);
+
+        min-width: 0;
+
+        margin-left: 85px;
+        margin-right: 5px;
+        margin-top: 50px;
+
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    body.sidebar-collapsed .mess-container {
+        width: calc(100% - 90px);
+        max-width: none;
+        margin-left: 85px;
+    }
+
+    /* ========================================
+       DANH SÁCH KHÁCH HÀNG
+    ======================================== */
+
+    .customer-list {
+        width: 100%;
+        min-width: 0;
+        height: 145px;
+        min-height: 145px;
+        flex: 0 0 145px;
+
+        border: 1px solid #c8ded9;
+        border-radius: 13px;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(20, 90, 80, 0.10);
+    }
+
+    /* ========================================
+       HEADER DANH SÁCH
+    ======================================== */
+
+    .list-header {
+        height: 35px;
+        min-height: 35px;
+
+        padding: 0 9px;
+
+        display: flex;
+        align-items: center;
+
+        border-bottom: 1px solid #d8e9e5;
+    }
+
+    .list-header h2 {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .list-header h2 i {
+        width: 24px;
+        height: 24px;
+
+        border-radius: 7px;
+        font-size: 12px;
+    }
+
+    /* ========================================
+       TÌM KIẾM KHÁCH HÀNG
+    ======================================== */
+
+    .search-customer {
+        height: 28px;
+        min-height: 28px;
+
+        margin: 5px 7px;
+        padding: 0 8px;
+
+        gap: 6px;
+        border-radius: 8px;
+    }
+
+    .search-customer i {
+        font-size: 11px;
+    }
+
+    .search-customer input {
+        font-size: 10px;
+    }
+
+    .search-customer input::placeholder {
+        font-size: 10px;
+    }
+
+    /* ========================================
+       DANH SÁCH CUSTOMER
+    ======================================== */
+
+    .customer-items {
+        flex: 1;
+        min-height: 0;
+
+        padding: 2px 5px 5px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .customer-items::-webkit-scrollbar {
+        width: 3px;
+    }
+
+    .customer-item {
+        gap: 7px;
+
+        margin: 3px 2px;
+        padding: 6px 7px;
+
+        border-radius: 8px;
+    }
+
+    .customer-avatar {
+        width: 29px;
+        height: 29px;
+
+        font-size: 10px;
+    }
+
+    .customer-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .customer-info h4 {
+        margin-bottom: 2px;
+        font-size: 10px;
+    }
+
+    .customer-info p {
+        font-size: 9px;
+    }
+
+    .customer-name {
+        min-width: 0;
+        font-size: 10px;
+    }
+
+    .customer-badge {
+        min-width: 15px;
+        height: 15px;
+
+        padding: 0 4px;
+        margin-left: 3px;
+
+        font-size: 9px;
+        line-height: 15px;
+    }
+
+    .no-customer {
+        padding: 8px;
+        margin: 4px;
+
+        font-size: 10px;
+        border-radius: 8px;
+    }
+
+    /* ========================================
+       KHUNG CHAT
+    ======================================== */
+
+    .chat-box {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        flex: 1;
+
+        height: auto;
+
+        border: 1px solid #c8ded9;
+        border-radius: 13px;
+
+        overflow: hidden;
+
+        box-shadow: 0 5px 15px rgba(20, 90, 80, 0.10);
+    }
+
+    /* ========================================
+       HEADER CHAT
+    ======================================== */
+
+    .chat-header {
+        height: 52px;
+        min-height: 52px;
+
+        padding: 0 7px;
+        gap: 5px;
+
+        display: flex;
+        align-items: center;
+
+        flex-shrink: 0;
+    }
+
+    .back-chat {
+        width: 28px;
+        height: 28px;
+
+        min-width: 28px;
+        margin-right: 3px;
+
+        font-size: 12px;
+    }
+
+    .shop-info {
+        min-width: 0;
+        flex: 1;
+
+        gap: 6px;
+    }
+
+    .shop-avatar {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+
+        font-size: 10px;
+    }
+
+    .shop-name {
+        min-width: 0;
+    }
+
+    .shop-name h3 {
+        margin-bottom: 2px;
+        font-size: 11px;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .shop-name span {
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .shop-name span i {
+        margin-right: 3px;
+        font-size: 6px;
+    }
+
+    /* ========================================
+       NÚT TƯ VẤN XONG
+    ======================================== */
+
+    #finishChat {
+        flex-shrink: 0;
+
+        margin-left: 2px;
+        padding: 5px 6px;
+
+        border-radius: 7px;
+        font-size: 7px;
+    }
+
+    /* ========================================
+       NỘI DUNG CHAT
+    ======================================== */
+
+    .chat-content {
+        flex: 1;
+        min-height: 0;
+
+        padding: 10px 7px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .chat-content::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    /* ========================================
+       TIN NHẮN
+    ======================================== */
+
+    .message-row {
+        gap: 5px;
+        margin-bottom: 12px;
+    }
+
+    .message-avatar {
+        width: 25px;
+        height: 25px;
+        min-width: 25px;
+
+        font-size: 8px;
+    }
+
+    .message-content {
+        max-width: 82%;
+        min-width: 0;
+    }
+
+    .chat-message {
+        padding: 7px 9px;
+
+        font-size: 11px;
+        line-height: 1.4;
+
+        border-radius: 11px 11px 11px 4px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .user-message .chat-message {
+        border-radius: 11px 11px 4px 11px;
     }
 
     .message-time,
     .user-message .message-time {
         margin-top: 3px;
-        font-size: 6px;
+        font-size: 8px;
     }
 
+    /* ========================================
+       THANH NHẬP CHAT
+    ======================================== */
+
     .chat-bottom {
-        padding: 4px 2% 6px;
+        padding: 5px 7px 8px;
     }
 
     .chat-tools {
         gap: 2px;
-        margin-bottom: 2px;
+        margin-bottom: 3px;
     }
 
     .chat-tools button {
-        width: 23px;
-        height: 23px;
-        font-size: 11px;
+        width: 27px;
+        height: 27px;
+
+        font-size: 14px;
     }
 
     .chat-input {
-        gap: 3px;
+        gap: 5px;
     }
 
     .chat-input input {
-        height: 27px;
-        padding: 0 5px;
-        font-size: 8px;
+        height: 34px;
+
+        padding: 0 10px;
+
+        font-size: 11px;
+        border-radius: 18px;
     }
 
     .chat-input input::placeholder {
-        font-size: 7px;
-    }
-
-    .chat-input button {
-        width: 26px;
-        height: 26px;
         font-size: 10px;
     }
 
+    .chat-input button {
+        width: 34px;
+        height: 34px;
+
+        font-size: 13px;
+    }
+
+    /* ========================================
+       EMOJI
+    ======================================== */
+
     .emoji-box {
-        left: 2%;
-        width: 180px;
-        max-width: 96%;
-        height: 230px;
-        padding: 4px;
-        border-radius: 9px;
+        left: 0;
+        bottom: 100%;
+
+        width: 100%;
+        max-width: 250px;
+        height: 250px;
+
+        padding: 5px;
+
+        border-radius: 10px;
+
         transform: translateY(-8px);
     }
 
+    /* ========================================
+       ẢNH TRONG TIN NHẮN
+    ======================================== */
+
     .chat-image {
-        max-width: 110px;
-        max-height: 110px;
-        border-radius: 8px;
+        display: block;
+
+        max-width: 100%;
+        max-height: 160px;
+
+        border-radius: 9px;
     }
 
+    /* ========================================
+       FILE TRONG TIN NHẮN
+    ======================================== */
+
     .file-message {
-        gap: 4px;
-        padding: 5px;
-        font-size: 7px;
+        gap: 6px;
+
+        padding: 7px 8px;
+
+        font-size: 10px;
+        line-height: 1.4;
+
         border-radius: 8px;
+
+        overflow-wrap: anywhere;
+        word-break: break-word;
     }
 
     .file-message i {
-        font-size: 12px;
+        font-size: 15px;
+        flex-shrink: 0;
     }
 
-    .no-customer {
-        padding: 10px 5px;
-        margin: 5px;
-        font-size: 8px;
-    }
+    /* ========================================
+       NGÀY TRONG CHAT
+    ======================================== */
 
     .chat-date-divider {
-        margin: 8px 0;
+        margin: 12px 0;
     }
 
     .chat-date-divider span {
-        padding: 3px 7px;
-        font-size: 7px;
-    }
+        padding: 4px 9px;
 
+        font-size: 9px;
+        border-radius: 15px;
+    }
 }

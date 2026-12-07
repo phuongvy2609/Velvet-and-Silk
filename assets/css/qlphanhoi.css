@@ -28,13 +28,33 @@ body.sidebar-collapsed .main-content {
     text-align: center;
 }
 
-.contact-table th:nth-child(1) { width: 5%; }
-.contact-table th:nth-child(2) { width: 35%; }
-.contact-table th:nth-child(3) { width: 35%; }
-.contact-table th:nth-child(4) { width: 40%; }
-.contact-table th:nth-child(5) { width: 15%; }
-.contact-table th:nth-child(6) { width: 15%; }
-.contact-table th:nth-child(7) { width: 15%; }
+.contact-table th:nth-child(1) {
+    width: 5%;
+}
+
+.contact-table th:nth-child(2) {
+    width: 35%;
+}
+
+.contact-table th:nth-child(3) {
+    width: 35%;
+}
+
+.contact-table th:nth-child(4) {
+    width: 40%;
+}
+
+.contact-table th:nth-child(5) {
+    width: 15%;
+}
+
+.contact-table th:nth-child(6) {
+    width: 15%;
+}
+
+.contact-table th:nth-child(7) {
+    width: 15%;
+}
 
 .contact-table th {
     background-color: #2563eb;
@@ -196,13 +216,33 @@ body.sidebar-collapsed .main-content {
         border-collapse: collapse;
     }
 
-    .contact-table th:nth-child(1) { width: 5%; }
-    .contact-table th:nth-child(2) { width: 19%; }
-    .contact-table th:nth-child(3) { width: 19%; }
-    .contact-table th:nth-child(4) { width: 12%; }
-    .contact-table th:nth-child(5) { width: 13%; }
-    .contact-table th:nth-child(6) { width: 14%; }
-    .contact-table th:nth-child(7) { width: 18%; }
+    .contact-table th:nth-child(1) {
+        width: 5%;
+    }
+
+    .contact-table th:nth-child(2) {
+        width: 19%;
+    }
+
+    .contact-table th:nth-child(3) {
+        width: 19%;
+    }
+
+    .contact-table th:nth-child(4) {
+        width: 12%;
+    }
+
+    .contact-table th:nth-child(5) {
+        width: 13%;
+    }
+
+    .contact-table th:nth-child(6) {
+        width: 14%;
+    }
+
+    .contact-table th:nth-child(7) {
+        width: 18%;
+    }
 
     .contact-table th {
         padding: 8px 4px;
@@ -601,7 +641,7 @@ body.sidebar-collapsed .main-content {
     }
 
     .notification-btn {
-        transform: scale(0.82);
+        transform: scale(0.9);
     }
 
     .table-container {
@@ -726,7 +766,7 @@ body.sidebar-collapsed .main-content {
         margin-left: 80px;
         width: calc(100% - 80px);
     }
-    
+
     br {
         display: none;
     }
@@ -742,7 +782,7 @@ body.sidebar-collapsed .main-content {
     }
 
     .notification-btn {
-        transform: scale(0.7);
+        transform: scale(1.0);
     }
 
     .table-container {

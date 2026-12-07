@@ -134,12 +134,10 @@ body.sidebar-collapsed .main-content {
 ======================================== */
 
 .membership-rank.rank-dong {
-    background: linear-gradient(
-        135deg,
-        #f6c98b,
-        #d99252,
-        #a95727
-    );
+    background: linear-gradient(135deg,
+            #f6c98b,
+            #d99252,
+            #a95727);
 
     color: #ffffff;
 }
@@ -155,12 +153,10 @@ body.sidebar-collapsed .main-content {
 ======================================== */
 
 .membership-rank.rank-bac {
-    background: linear-gradient(
-        135deg,
-        #d6d5d5,
-        #dfe3e6,
-        #8e979f
-    );
+    background: linear-gradient(135deg,
+            #d6d5d5,
+            #dfe3e6,
+            #8e979f);
 
     color: #353b40;
 }
@@ -176,12 +172,10 @@ body.sidebar-collapsed .main-content {
 ======================================== */
 
 .membership-rank.rank-vang {
-    background: linear-gradient(
-        135deg,
-        #fff7bd,
-        #ffe47a,
-        #b8860b
-    );
+    background: linear-gradient(135deg,
+            #fff7bd,
+            #ffe47a,
+            #b8860b);
 
     color: #624800;
 }
@@ -197,12 +191,10 @@ body.sidebar-collapsed .main-content {
 ======================================== */
 
 .membership-rank.rank-kim-cuong {
-    background: linear-gradient(
-        135deg,
-        #e9ffff,
-        #55d5d5,
-        #159caa
-    );
+    background: linear-gradient(135deg,
+            #e9ffff,
+            #55d5d5,
+            #159caa);
 
     color: #064f58;
 }
@@ -955,7 +947,7 @@ body.sidebar-collapsed .main-content {
     }
 
     .notification-btn {
-        transform: scale(0.7);
+        transform: scale(0.9);
     }
 
     .table-container {
