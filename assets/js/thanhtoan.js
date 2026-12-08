@@ -23,6 +23,124 @@ const ptttcod = document.querySelector('.pttt-cod');
 
 const donebtn = document.querySelector('.done-btn');
 
+// ========================================
+// HIỂN THỊ QR THANH TOÁN SEPAY
+// ========================================
+
+function showSepayQR(orderId, paymentCode) {
+    const paymentQR = document.getElementById("paymentQR");
+    const bankTotal = document.querySelector(".bank-total");
+    const paymentCodeText = document.getElementById("paymentCodeText");
+    const status = document.querySelector(".status");
+
+    if (!paymentQR || !paymentCode) return;
+
+    const amount = Math.round(total);
+
+    paymentQR.src =
+        `https://img.vietqr.io/image/MB-0383577505-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(paymentCode)}&accountName=${encodeURIComponent("NGUYEN NGOC PHUONG VY")}`;
+
+    if (bankTotal) {
+        bankTotal.textContent = amount.toLocaleString("vi-VN") + "₫";
+    }
+
+    if (paymentCodeText) {
+        paymentCodeText.textContent = paymentCode;
+    }
+
+    if (status) {
+        status.textContent = "MB BANK - Đang chờ thanh toán";
+    }
+
+    currentOrderId = orderId;
+    currentPaymentCode = paymentCode;
+    paymentCreated = true;
+
+    // Ẩn nút đặt hàng sau khi tạo đơn
+    if (donebtn) {
+        donebtn.style.display = "none";
+    }
+
+    // Chuyển sang phần QR
+    if (pttt) pttt.classList.add("active");
+    if (ptttcod) ptttcod.classList.remove("active");
+}
+
+
+// ========================================
+// KIỂM TRA TRẠNG THÁI THANH TOÁN SEPAY
+// ========================================
+
+let paymentStatusInterval = null;
+
+function checkSepayPayment(orderId) {
+
+    fetch(`/orders/${orderId}`)
+        .then(response => {
+            if (!response.ok) return null;
+            return response.json();
+        })
+        .then(result => {
+
+            if (!result || result.length === 0) return;
+
+            const order = result[0];
+            const status = document.querySelector('.status');
+
+            // THANH TOÁN THÀNH CÔNG
+            if (order.payment_status === 'Đã thanh toán') {
+
+                clearInterval(paymentStatusInterval);
+                paymentStatusInterval = null;
+
+                if (status) {
+                    status.textContent = 'MB BANK - Đã thanh toán thành công';
+                    status.classList.add('paid');
+                }
+
+            }
+
+            // ĐƠN HÀNG ĐÃ BỊ HỦY
+            else if (order.status === 'Đã hủy') {
+
+                clearInterval(paymentStatusInterval);
+                paymentStatusInterval = null;
+
+                if (status) {
+                    status.textContent = 'Đơn hàng đã bị hủy';
+                }
+
+            }
+
+        })
+        .catch(() => { });
+}
+
+
+// ========================================
+// TỰ ĐỘNG KIỂM TRA MỖI 5 GIÂY
+// ========================================
+
+function startSepayPaymentCheck(orderId) {
+
+    clearInterval(paymentStatusInterval);
+
+    checkSepayPayment(orderId);
+
+    paymentStatusInterval = setInterval(() => {
+        checkSepayPayment(orderId);
+    }, 5000);
+
+}
+
+
+// ========================================
+// LƯU THÔNG TIN THANH TOÁN SEPAY
+// ========================================
+
+let currentOrderId = null;
+let currentPaymentCode = null;
+let paymentCreated = false;
 
 // ========================================
 // MẶC ĐỊNH THANH TOÁN COD
@@ -184,23 +302,6 @@ function calculateTotal() {
                 total.toLocaleString("vi-VN") + " ₫";
 
         });
-
-    // ========================================
-    // CẬP NHẬT MÃ QR THANH TOÁN MB BANK
-    // ========================================
-
-    const paymentQR = document.getElementById("paymentQR");
-
-    if (paymentQR && total > 0) {
-        const amount = Math.round(total);
-
-        const transferContent = "THANHTOAN VELVET SILK";
-
-        paymentQR.src =
-            `https://img.vietqr.io/image/MB-0383577505-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(transferContent)}&accountName=${encodeURIComponent("NGUYEN NGOC PHUONG VY")}`;
-    }
-
-
 
     // ========================================
     // HIỂN THỊ GIẢM GIÁ
@@ -570,43 +671,47 @@ if (tab) {
 // THANH TOÁN CHUYỂN KHOẢN
 // ========================================
 
+
+// ========================================
+// THANH TOÁN CHUYỂN KHOẢN
+// ========================================
+
 if (tabb) {
 
-    tabb.addEventListener('click', () => {
+    tabb.addEventListener('click', function () {
 
-        if (tab) {
+        if (paymentCreated) return;
 
-            tab.classList.remove('active');
-
-        }
-
-
-        tabb.classList.add('active');
-
-
-        if (ptttcod) {
-
-            ptttcod.classList.remove('active');
-
-        }
-
-
-        if (pttt) {
-
-            pttt.classList.add('active');
-
-        }
-
-
+        // CẬP NHẬT PHƯƠNG THỨC THANH TOÁN TRƯỚC
         payment_method =
             "Chuyển khoản - Thanh toán trước khi nhận hàng";
 
+        // CHUYỂN SANG TAB QR
+        if (tab) {
+            tab.classList.remove('active');
+        }
+
+        tabb.classList.add('active');
+
+        if (ptttcod) {
+            ptttcod.classList.remove('active');
+        }
+
+        if (pttt) {
+            pttt.classList.add('active');
+        }
 
         show(`Đã chọn Thanh toán chuyển khoản!`);
+
+        // TỰ ĐỘNG TẠO ĐƠN HÀNG
+        if (donebtn) {
+            donebtn.click();
+        }
 
     });
 
 }
+
 
 
 // ========================================
@@ -1420,13 +1525,21 @@ if (donebtn) {
                 `Đặt hàng thành công!`
             );
 
-
             // ========================================
-            // ĐI ĐẾN CHI TIẾT ĐƠN HÀNG
+            // XỬ LÝ SAU KHI TẠO ĐƠN HÀNG
             // ========================================
 
-            window.location.href =
-                `xemchitiet.html?order_id=${data.order_id}`;
+            if (data.payment_code) {
+
+                // Thanh toán chuyển khoản: ở lại trang và hiển thị QR
+                showSepayQR(data.order_id, data.payment_code);
+                startSepayPaymentCheck(data.order_id);
+            } else {
+
+                // Thanh toán COD: giữ nguyên luồng cũ
+                window.location.href =
+                    `xemchitiet.html?order_id=${data.order_id}`;
+            }
 
         }
 

@@ -261,8 +261,10 @@ const createOrder = async (req, res) => {
         const order_id = result.insertId;
 
         // TẠO MÃ THANH TOÁN RIÊNG CHO ĐƠN CHUYỂN KHOẢN
+        const normalizedPaymentMethod = String(payment_method || '').trim();
+
         const payment_code =
-            payment_method === "Chuyển khoản - Thanh toán trước khi nhận hàng"
+            normalizedPaymentMethod === "Chuyển khoản - Thanh toán trước khi nhận hàng"
                 ? `VLS${order_id}`
                 : null;
 
