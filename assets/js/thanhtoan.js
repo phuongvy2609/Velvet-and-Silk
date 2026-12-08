@@ -98,6 +98,11 @@ function checkSepayPayment(orderId) {
                     status.classList.add('paid');
                 }
 
+                show(`Thanh toán thành công! Đang chuyển đến chi tiết đơn hàng...`);
+
+                window.location.href =
+                    `xemchitiet.html?order_id=${orderId}`;
+
             }
 
             // ĐƠN HÀNG ĐÃ BỊ HỦY
